@@ -1,93 +1,154 @@
-# 砾垣 · LIYUAN
+# LIYUAN (砾垣)
 
-**一款用代码"长"出来的体素攻城战争游戏，由一支 AI 研发团队在人类制作人的把关下持续迭代。**
+**An open-source voxel siege-warfare game where every 3D model, combat mechanic, and balance rule is generated from code — built by a solo director leading a self-improving, five-agent AI studio.**
 
-*A voxel siege-warfare game whose every model, mechanic and balance number is generated from source — built by a five-agent AI studio under a human director, with audit gates and weekly self-improvement.*
+[English](README.md) | [简体中文](README_CN.md)
 
-![两百名体素士兵同屏](media/crowd_200.png)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Engine: Godot 4.7.2](https://img.shields.io/badge/Godot-4.7.2%20Vulkan%20Forward%2B-478CBF?logo=godotengine&logoColor=white)](voxel_spike/godot/project.godot)
+[![Pipeline: Python 3.12](https://img.shields.io/badge/AI%20Studio-Python%203.12%20%7C%2022%20Tests-3776AB?logo=python&logoColor=white)](ai_team/)
+[![Assets: 100% Procedural](https://img.shields.io/badge/3D%20Assets-100%25%20Code--Generated-2EA44F)](voxel_spike/units/)
+[![Status: Playable Pre-Alpha](https://img.shields.io/badge/Status-Playable%20Pre--Alpha-orange)](voxel_spike/README.md)
 
-> 当前状态：**可玩原型（pre-alpha）**。下文「已经做到」一节只列能在本仓库里运行、验证的内容；更大的世界放在「路线图」里，明确标注为尚未实现。
+![200 procedural voxel soldiers battling on screen](media/crowd_200.png)
+
+> **Current Status: Playable Pre-Alpha.** Everything under **[What Runs Today](#what-runs-today-verified-in-this-repo)** is live, runnable, and verifiable directly in this repository. Larger systems (eagle-eye RTS command, full siege maps, grand strategy sandbox) are explicitly tracked under **[Roadmap](#roadmap-planned-not-yet-implemented)**.
 
 ---
 
-## 它想成为什么
+## The Vision: A Solo-Directed AI Game Studio at Mid-Size Scale
 
-在大地图上招兵、寻访名将、用各地特产锻造兵装，拼出一支 100 统御的军团；进入战场后，既能升空进入「鹰眼慢动作」像 RTS 一样调度多路武将，又能随时俯冲附身任意一名武将，骑马提刀、放技能、带兵冲阵，夺下城池。
+**LIYUAN (*INKWALL: Silk & Siege*)** aims to fuse three genres that are notoriously expensive to build even for mid-size commercial teams:
 
-这是一个单人开发者很难独自完成的规模。所以砾垣同时也是一次实验：**让一个人加一支 AI 团队，用可审计、可回滚、可度量的流程，把一款中型战争游戏做出来。**
+1. **Grand Strategy Sandbox**: Recruit permanent regiments across five distinct geographical regions, discover 15 legendary generals, forge regional equipment, and craft tightly balanced armies under a **fixed 100-leadership cap** so early low-tier units stay tactically relevant into the endgame.
+2. **Eagle-Eye Slow-Motion RTS Command**: Tap `Tab` to soar above the battlefield in extreme slow motion, issuing multi-flank movement, formation, and skill orders to 1–5 commander squads simultaneously.
+3. **Seamless Third-Person Action Siege Warfare**: Double-click any general to swoop directly into their body — riding into the breach, unleashing ink-wash martial arts (`Q / E / R / T`), and fighting shoulder-to-shoulder with 200+ voxel soldiers to take walls, gates, and strongholds.
 
-## 已经做到（可在本仓库验证）
+Building a game of this breadth normally takes a multi-disciplinary studio. **LIYUAN is equally a live open-source engineering experiment:** proving that **one human director + an auditable, rollback-safe, self-improving five-agent AI studio** can ship real, high-craft 3D game systems — without slop, silent regressions, or unmaintainable spaghetti code.
 
-### 游戏原型 · Godot 4.7.2
+---
+
+## What Runs Today (Verified in This Repo)
+
+### By the Numbers
+
+| Metric | Verified Value | Source in Repo |
+| --- | --- | --- |
+| Game Codebase | **77 GDScript files (~33,390 LOC)** + **6 custom shaders** | [`voxel_spike/godot/`](voxel_spike/godot/) |
+| Procedural 3D Art | **14 Python generators (~1,296 LOC)** → **11 `.glb` voxel models** (0 hand-drawn / third-party assets) | [`voxel_spike/units/`](voxel_spike/units/) |
+| Multi-Agent Studio | **~2,600 LOC Python orchestrator** + live dashboard + **22 passing unit tests** | [`ai_team/`](ai_team/) |
+| World & Unit Design | **36 structured design docs** (5 regions, 6 weapon schools, 15 heroes, 27 unit lines) | [`docs/`](docs/) |
+| Performance (200 units) | **120.3 FPS avg** / **11.3 ms p95** / **253 draw calls** (2560×1600, Vulkan Forward+, RTX 4060 Laptop) | `--benchmark=200` |
+| Performance (500 units) | **46.4 FPS avg** / **28.3 ms p95** / **309 draw calls** (2560×1600, Vulkan Forward+, RTX 4060 Laptop) | `--benchmark=500` |
+
+### Playable Godot 4.7.2 Action & Formation Prototype (`voxel_spike/`)
 
 <p>
-<img src="media/crossbow_volley.png" width="49%" alt="连弩营跪射齐射">
-<img src="media/fire_archer_ignition.png" width="49%" alt="火箭手点燃油带">
+<img src="media/crossbow_volley.png" width="49%" alt="Repeater Crossbow kneeling volley">
+<img src="media/fire_archer_ignition.png" width="49%" alt="Fire Archer igniting oil strip">
+</p>
+<p>
+<img src="media/fire_archer_detonate.png" width="100%" alt="Fire Archer targeted detonation">
 </p>
 
-- **第三人称武将动作战斗**：三段普攻、格挡、翻滚、跳跃、疾跑横斩；Q / E / T 三个技能都有完整时间轴、霸体、收势取消和输入缓冲。
-- **骑乘系统**：召唤上马、骑乘横扫、跃马斩，守将重击可以把骑乘中的武将打下马。
-- **兵团指挥**：武将带 22–26 人的兵团，支持多种阵型（列阵、散兵、雁行）、跟随与自由交战，士兵接敌后自动出手。
-- **3 个兵种已完成**：盾矛卫、连弩营、牧民轻骑。另有 **2 个在研发中**：火箭手（破格挡普攻、油带点燃、点名引爆）、藤甲兵（卸力反震）。每个兵种两个技能，按"目的、时序、交互、对象、反制"五个维度拉开区分度。
-- **交互式落点瞄准**：按技能键后地面出现范围框，镜头自动抬高，按住 A/D 连续旋转，左键确认。
-- **规模**：200 名体素单位同屏，在 RTX 4060 笔记本、2560×1600 下实测平均 120 FPS，p95 帧时间 11.3 ms（benchmark 模式）。
-- **全部模型由代码生成**：`voxel_spike/units/*.py` 用 Python 描述体素模型，Blender 后台导出 glb。仓库里没有任何手绘或第三方美术素材。
-- **按机制复用的架构**：投射物、状态、落点瞄准、技能机制都是通用系统，通用代码里不允许出现兵种分支（见 [ARCHITECTURE.md](voxel_spike/godot/ARCHITECTURE.md)）。
-- **自带验证器**：`--validate=1` 会在真实战场里跑每个兵种的数值与手感断言，比如"命中数和被盾挡下数分开统计""开技能后承伤显著降低"，并和基线逐行比对，防止回退。
-
-代码量：77 个 GDScript 文件、约 3.3 万行，12 个着色器。
+- **Responsive Third-Person Hero Combat**: 3-hit melee combos, directional blocking, dodge roll, jump physics, sprint cleave; full skill timelines for `Q / E / T` with super-armor windows, recovery cancels, and input buffering.
+- **Mounted Warfare**: Summon mount, directional mounted sweeps, leaping horse-slash, stamina management, and dismount knockdowns from heavy enemy commander strikes.
+- **Tactical Squad Command**: Lead 22–26 voxel soldiers per regiment with dynamic formations (line, skirmish, echelon), follow/free-engage toggles, and autonomous melee/ranged engagement.
+- **Distinct Unit Lines (3 Completed + 2 In Active Production)**:
+  - **Completed**: *Shield-Spear Guard* (shield wall & over-shoulder thrust), *Repeater Crossbow* (kneeling sustained volley & suppression), *Steppe Light Cavalry* (flank harassment & momentum charges).
+  - **In Production**: *Fire Archer* (guard-breaking volleys, ignitable oil strips, targeted detonation) and *Rattan Armor Infantry* (impact deflection & shockwave counter).
+  - Every unit ships with two active skills differentiated across five design axes: *purpose, timing, interaction, target, and counterplay*.
+- **Interactive Ground-Target Aiming**: Skill activation smoothly elevates the camera, projects a ground AoE indicator, supports continuous `A/D` rotation, and confirms on click.
+- **Zero-Branch Generic Architecture**: Projectiles, status effects, AoE aiming, and skill execution are fully data-driven generic systems. **Zero unit-specific `if/match` branches are allowed in shared engine files** (documented in [`ARCHITECTURE.md`](voxel_spike/godot/ARCHITECTURE.md) and enforced automatically by `static_guard.py`).
+- **In-Engine Automated Feel & Balance Validator**: Running Godot with `--validate=1` executes live battlefield assertions per unit (e.g., separating direct hits vs. shield-blocked hits, verifying damage reduction under defensive skills) and diffs against baselines to catch silent regressions.
 
 <video src="media/showcase.mp4" controls width="100%"></video>
 
-[演示视频 media/showcase.mp4](media/showcase.mp4)
+> **Demo Video**: Watch [`media/showcase.mp4`](media/showcase.mp4) (960p gameplay capture of combat, mounted warfare, and formation battles).
 
-### AI 研发团队 · `ai_team/`
+---
 
-一条用 Python 写的多智能体研发流水线，五个角色各用最适合的模型：
+## The Five-Agent Self-Improving AI Studio (`ai_team/`)
 
-| 角色 | 职责 |
-| --- | --- |
-| 负责人 lead | 拆解任务、裁决合稿、写交付简报、两轮不过时升级给人 |
-| 创意策划 creative | 兵种身份、技能区分度、手感方案 |
-| 架构数值 architect | 文件结构、数值与测试阈值 |
-| 工程实现 engineer | 在 Godot 工程里实现并跑真实测试 |
-| 检查员 auditor | 五项评分 + 四道硬门槛，逐条填写手感复核 |
+Rather than relying on ad-hoc chat prompts, LIYUAN is built by a deterministic, auditable Python orchestration pipeline ([`ai_team/run_team.py`](ai_team/run_team.py)) that routes each specialty to its best-fit model through a pluggable provider layer ([`ai_team/engine/providers.py`](ai_team/engine/providers.py)):
 
-流程里有这些机制：
-
-- **硬门槛**：真实测试必须通过、通用代码零兵种分支、不得越权写文件或碰密钥、手感规则必须成立。任何一道不过都直接退回。
-- **仓库快照与回滚**：工程节点前自动快照，改动逐文件对账，可一键回滚。
-- **人类把关**：方向确认和最终验收都由制作人亲自试玩、打分。
-- **每周自我改进**：`run_team.py retro` 统计近 7 天的「首轮高分采纳率」、各角色耗时、被退回次数和缺陷严重度，由负责人提出**唯一一处**提示词修改，人类批准后才写入。
-- 22 个单元测试覆盖流水线本身。
-
-### 设计文档 · `docs/`
-
-36 份分类设定：5 大地域、6 个武器流派、15 位名将、27 个兵种，以及阵型、经济沙盘和战场美术规范。
-
-## 路线图（尚未实现）
-
-1. 把五大地域的 27 个兵种按「制作兵团攻略」逐个落地，每个都过验证器和人类试玩。
-2. 鹰眼慢动作指挥：升空调度 1–5 支武将，再俯冲附身任意一名。
-3. 攻城战场：城墙、城门、攻城器械与据点争夺。
-4. 大地图沙盘：招兵、寻访名将、特产锻造、领地经济。
-5. 把 AI 研发流水线整理成独立工具，供其他小团队的游戏项目复用。
-
-## 运行
-
-1. 下载 [Godot 4.7.2](https://godotengine.org/download/archive/)，放到仓库根目录的 `tools/godot/`。也可以直接用 Godot 编辑器打开 `voxel_spike/godot/project.godot`，按 F5 运行。
-2. Windows 下可以双击 `voxel_spike/godot/run_windows.bat`。各兵种对应 `run_<兵种>.bat`。
-3. 完整操作说明见 [voxel_spike/README.md](voxel_spike/README.md)。
-
-AI 团队流水线（已在 Python 3.12 上测试；真实运行需要在本机配置对应模型的 CLI）：
-
-```bash
-python3 -m pytest ai_team/tests              # 流水线自测
-python3 ai_team/run_team.py run --dry-run "示例任务"   # 用模拟模型跑通整条流程
+```mermaid
+flowchart LR
+    H1["Human Director (Task and Direction)"] --> L1["Lead (Task Split and Brief)"]
+    L1 --> C["Creative Director (Identity and Game Feel)"]
+    L1 --> A["Architect and Balance (Schema, Math and Probes)"]
+    C --> L2["Lead (Spec Merge)"]
+    A --> L2
+    L2 --> H2{"Human Approval Gate"}
+    H2 --> S["Repo Snapshot"]
+    S --> E["Engineer (Code, Assets and --validate=1)"]
+    E --> AU["Auditor (100-pt Rubric and 4 Hard Gates)"]
+    AU -->|"Score below 85 or Redline"| E
+    AU -->|"Pass 85+ and 0 Redlines"| H3["Human Playtest and Rating"]
+    H3 --> R["Weekly Retro (1 Prompt Mutation / Week)"]
 ```
 
-> 说明：`voxel_spike/README.md` 里引用的 `evidence/` 录像和截图体积约 1 GB，没有放进仓库。
+| Agent Role | Responsibility |
+| --- | --- |
+| **Lead** (`lead`) | Breaks down features, reconciles creative vs. technical specs, writes delivery briefs, and escalates to the human director if a task fails 2 audit rounds. |
+| **Creative** (`creative`) | Defines unit identity, silhouette readability, skill differentiation across 5 tactical axes, and game-feel specification. |
+| **Architect** (`architect`) | Designs generic system boundaries, balance math, and runs live isolated Godot probes (`/tmp`) to verify core numerical assumptions before engineering begins. |
+| **Engineer** (`engineer`) | Implements GDScript, shaders, procedural Python/Blender voxel rigs, and executes real Godot validation runs. |
+| **Auditor** (`auditor`) | Scores every delivery on a 100-point rubric + 4 non-negotiable hard gates and fills out item-by-item visual/feel verification. |
 
-## 许可证
+### Engineering Safeguards Built Into the Pipeline
 
-[MIT](LICENSE)
+- **4 Non-Negotiable Hard Gates**: Real in-engine tests must pass, shared engine files must have **0 unit-specific branches** (`static_guard.py`), zero out-of-scope edits or secret exposure, and core feel/balance assertions must hold. Any failure auto-rejects the build.
+- **Automatic Repo Snapshots & One-Command Rollback**: Every engineering round takes a clean file-level snapshot ([`ai_team/tools/snapshot.py`](ai_team/tools/snapshot.py)) with full diff reconciliation and instant rollback.
+- **Weekly Self-Improvement Loop (`run_team.py retro`)**: Aggregates the past 7 days of runs — tracking *First-Round High-Score Acceptance Rate* (round-1 audit ≥ 85, 0 redlines, human playtest ≥ 8/10), per-agent latency, rejection counts, and root-cause defect severity — then proposes **at most one surgical prompt edit per week**, written only after human approval.
+- **Live Observability & Self-Tests**: Includes a real-time browser dashboard ([`ai_team/dashboard.html`](ai_team/dashboard.html)) and **22 unit tests** (`ai_team/tests/`) covering the orchestration engine, guards, snapshots, and weekly retro analytics.
+
+---
+
+## Building with Grok (xAI Integration Plan)
+
+LIYUAN's multi-agent architecture was designed from day one around a provider-agnostic backend ([`ai_team/engine/providers.py`](ai_team/engine/providers.py) + [`ai_team/config/team.yaml`](ai_team/config/team.yaml)). Joining **Grok for Builders** will directly accelerate both the game and its reusable open-source AI studio:
+
+1. **First-Class `grok` Provider in `ai_team/`**: Add native **Grok Build** (coding agent CLI) and **Grok API** adapters into `ai_team/engine/providers.py`, enabling head-to-head benchmarking of Grok models across the Engineer, Architect, and Auditor roles on real Godot 3D codebases and in-engine validation suites.
+2. **High-Throughput Production of All 27 Unit Lines**: Use Grok's fast coding and reasoning throughput to systematically ship the remaining 22 regional unit lines from [`docs/04_units/`](docs/04_units/) — each backed by procedural Blender models, zero-branch systems, automated `--validate=1` combat probes, and weekly retrospective telemetry.
+3. **Multimodal Asset, Lore & Visual QA Prototyping**: Leverage **Grok API / Imagine / Voice** to prototype visual silhouette studies before Python voxelization, generate regional battle cries / commander voiceovers, and run automated visual readability checks on battlefield screenshots.
+4. **Open-Source Studio Harness & Build-in-Public**: Extract `ai_team/` into a clean, reusable MIT-licensed multi-agent harness for solo and indie game developers building with Grok, sharing real benchmarks, failure postmortems, and gameplay demos openly on X ([@Fayer0610](https://x.com/Fayer0610)).
+
+---
+
+## Roadmap (Planned, Not Yet Implemented)
+
+1. **Full 27-Unit Roster**: Ship all five regional unit trees ([`docs/04_units/`](docs/04_units/)), each verified by in-engine validators and human playtests.
+2. **Grok Provider Integration**: Add `grok` CLI & API support to `ai_team/engine/providers.py` and publish open multi-agent benchmark telemetry.
+3. **Eagle-Eye Slow-Motion RTS Command**: Seamless `Tab` camera elevation to command 1–5 commander squads in slow motion, then swoop into any general for third-person action combat.
+4. **Siege Warfare Maps**: Destructible/scalable walls, gates, siege engines, and multi-stage stronghold capture.
+5. **Grand Strategy Sandbox**: Overworld recruiting, legendary hero quests, regional resource forging, and territory economy.
+6. **Standalone Open-Source AI Studio**: Package `ai_team/` as a general-purpose, auditable multi-agent engineering pipeline for indie game teams.
+
+---
+
+## Quick Start
+
+### 1. Run the Playable Game Prototype (Godot 4.7.2)
+
+1. Download [Godot 4.7.2](https://godotengine.org/download/archive/) and place it under `tools/godot/` at the repo root — or open [`voxel_spike/godot/project.godot`](voxel_spike/godot/project.godot) directly in the Godot editor and press **F5**.
+2. On Windows, you can double-click `voxel_spike/godot/run_windows.bat` (or `run_<unit>.bat` for individual unit showcases).
+3. Full controls and combat mechanics are documented in [`voxel_spike/README.md`](voxel_spike/README.md).
+
+### 2. Run the Multi-Agent AI Studio Pipeline (Python 3.12)
+
+```bash
+# Run all 22 pipeline unit tests (static guards, snapshots, workflow graph, weekly retro)
+python3 -m pytest ai_team/tests
+
+# Execute a complete end-to-end simulated studio run (no external API keys required)
+python3 ai_team/run_team.py run --dry-run "Design and validate a new unit prototype"
+```
+
+> Note: Raw video/screenshot captures referenced in `voxel_spike/README.md` (`evidence/`, ~1 GB) are excluded from Git to keep the repository lightweight; curated captures live in [`media/`](media/).
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
