@@ -1,0 +1,10 @@
+roles:
+  lead:      {provider: claude, model: fixture-claude, effort: high, timeout_min: 1, prompt: prompts/role.md}
+  creative:  {provider: agy, model: fixture-agy, effort: xhigh, timeout_min: 1, prompt: prompts/role.md}
+  architect: {provider: codex, model: fixture-codex, effort: xhigh, timeout_min: 1, prompt: prompts/role.md}
+  engineer:  {provider: codex, model: fixture-codex, effort: xhigh, timeout_min: 1, prompt: prompts/role.md}
+  auditor:   {provider: claude, model: fixture-claude, effort: medium, timeout_min: 1, prompt: prompts/role.md}
+quality: {pass_score: 85, max_rounds: 2}
+repo_root: .
+watch_paths: [voxel_spike/godot/scripts, docs, voxel_spike/godot/project.godot]
+watch_globs_extra: ["voxel_spike/godot/*.bat"]

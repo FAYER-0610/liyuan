@@ -1,0 +1,11 @@
+# 砾垣 AI 团队配置。改模型或超时只改这里。
+roles:
+  lead:      {provider: claude, model: claude-opus-5-5, effort: high,   timeout_min: 40,  prompt: prompts/lead.md}
+  creative:  {provider: agy,    model: gemini-4-neon,   effort: xhigh,  timeout_min: 40,  prompt: prompts/creative.md}
+  architect: {provider: codex,  model: gpt-6.2-sol,     effort: xhigh,  service_tier: ultrafast, timeout_min: 60,  prompt: prompts/architect.md}
+  engineer:  {provider: codex,  model: gpt-6.2-sol,     effort: xhigh,  service_tier: ultrafast, timeout_min: 360, prompt: prompts/engineer.md}
+  auditor:   {provider: claude, model: claude-opus-5-5, effort: medium, timeout_min: 60,  prompt: prompts/auditor.md}
+quality: {pass_score: 85, max_rounds: 2}
+repo_root: .   # 从仓库根目录运行 run_team.py；也可改成仓库的绝对路径
+watch_paths: [voxel_spike/godot/scripts, voxel_spike/godot/assets, voxel_spike/godot/shaders, voxel_spike/units, voxel_spike/specs, voxel_spike/tools, docs, voxel_spike/godot/project.godot]
+watch_globs_extra: ["voxel_spike/godot/*.bat", "voxel_spike/godot/*.md"]

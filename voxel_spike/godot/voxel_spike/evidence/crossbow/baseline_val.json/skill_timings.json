@@ -1,0 +1,249 @@
+{
+	"fps": 60,
+	"timings": [
+		{
+			"action": "q",
+			"natural": {
+				"startup_s": 0.233333333333333,
+				"startup_frames": 14,
+				"recovery_s": 0.416666666666668,
+				"recovery_frames": 25,
+				"hit_frames": 2,
+				"minimum_cast_blade_tip_m": 0.0259998813271523
+			},
+			"roll_cancel": {
+				"startup_s": 0.233333333333333,
+				"startup_frames": 14,
+				"recovery_s": 0.133333333333333,
+				"recovery_frames": 8,
+				"hit_frames": 2,
+				"minimum_cast_blade_tip_m": 0.0259999334812164
+			}
+		},
+		{
+			"action": "e",
+			"natural": {
+				"startup_s": 0.366666666666665,
+				"startup_frames": 22,
+				"recovery_s": 0.533333333333331,
+				"recovery_frames": 32,
+				"hit_frames": 2,
+				"minimum_cast_blade_tip_m": 0.025999903678894
+			},
+			"roll_cancel": {
+				"startup_s": 0.366666666666665,
+				"startup_frames": 22,
+				"recovery_s": 0.133333333333333,
+				"recovery_frames": 8,
+				"hit_frames": 2,
+				"minimum_cast_blade_tip_m": 0.0259998142719269
+			}
+		},
+		{
+			"action": "t",
+			"natural": {
+				"startup_s": 0.283333333333332,
+				"startup_frames": 17,
+				"recovery_s": 0.299999999999999,
+				"recovery_frames": 18,
+				"hit_frames": 8,
+				"minimum_cast_blade_tip_m": 0.0258229970932007
+			},
+			"roll_cancel": {
+				"startup_s": 0.283333333333332,
+				"startup_frames": 17,
+				"recovery_s": 0.13333333333334,
+				"recovery_frames": 8,
+				"hit_frames": 8,
+				"minimum_cast_blade_tip_m": 0.0258235037326813
+			}
+		},
+		{
+			"action": "sprint_slash",
+			"natural": {
+				"startup_s": 0.250000000000012,
+				"startup_frames": 15,
+				"recovery_s": 0.53333333333336,
+				"recovery_frames": 32,
+				"hit_frames": 1,
+				"minimum_cast_blade_tip_m": null
+			},
+			"roll_cancel": {
+				"startup_s": 0.250000000000012,
+				"startup_frames": 15,
+				"recovery_s": 0.13333333333334,
+				"recovery_frames": 8,
+				"hit_frames": 1,
+				"minimum_cast_blade_tip_m": null
+			}
+		},
+		{
+			"action": "mounted_q",
+			"natural": {
+				"startup_s": 0.0833333333333375,
+				"startup_frames": 5,
+				"recovery_s": 0.350000000000017,
+				"recovery_frames": 21,
+				"hit_frames": 1,
+				"minimum_cast_blade_tip_m": null,
+				"airtime_s": 0.450000000000022,
+				"airtime_frames": 27,
+				"input_to_damage_s": 0.53333333333336,
+				"damage_on_landing_frame": true,
+				"peak_height_m": 1.8,
+				"horizontal_path_m": 2.79999971389771
+			},
+			"roll_cancel": {
+				"startup_s": 0.0833333333333375,
+				"startup_frames": 5,
+				"recovery_s": 0.13333333333334,
+				"recovery_frames": 8,
+				"hit_frames": 1,
+				"minimum_cast_blade_tip_m": null,
+				"airtime_s": 0.450000000000022,
+				"airtime_frames": 27,
+				"input_to_damage_s": 0.53333333333336,
+				"damage_on_landing_frame": true,
+				"peak_height_m": 1.8,
+				"horizontal_path_m": 2.79999971389771
+			}
+		}
+	],
+	"basic_to_skill": {
+		"after_strike_frames": 0,
+		"before_strike_frames": 6,
+		"tested_basic_strike_s": 14.5833333333336
+	},
+	"buffering": {
+		"executed_after_s": 0.20000000000001,
+		"expired_after_s": 0.25,
+		"latest_simultaneous_action": "q",
+		"mounted_q_started_on_stun_exit": true
+	},
+	"checks": [
+		{
+			"check": "q damage and natural recovery",
+			"passed": true
+		},
+		{
+			"check": "q rolls at 0.12 s after its final hit",
+			"passed": true
+		},
+		{
+			"check": "q saber tip stays above the ground during the accelerated cast",
+			"passed": true
+		},
+		{
+			"check": "e damage and natural recovery",
+			"passed": true
+		},
+		{
+			"check": "e rolls at 0.12 s after its final hit",
+			"passed": true
+		},
+		{
+			"check": "e saber tip stays above the ground during the accelerated cast",
+			"passed": true
+		},
+		{
+			"check": "t damage and natural recovery",
+			"passed": true
+		},
+		{
+			"check": "t rolls at 0.12 s after its final hit",
+			"passed": true
+		},
+		{
+			"check": "t saber tip stays above the ground during the accelerated cast",
+			"passed": true
+		},
+		{
+			"check": "sprint_slash actually hits within 0.25 s",
+			"passed": true
+		},
+		{
+			"check": "sprint_slash natural recovery and roll cancel",
+			"passed": true
+		},
+		{
+			"check": "sprint_slash roll cancel clears attack armor",
+			"passed": true
+		},
+		{
+			"check": "Ride reaches saddle for timing fixture",
+			"passed": true
+		},
+		{
+			"check": "Ride reaches saddle for timing fixture",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q takes off within 0.10 s, flies for 0.45 s, and deals damage on landing",
+			"passed": true
+		},
+		{
+			"check": "mounted_q natural recovery and roll cancel",
+			"passed": true
+		},
+		{
+			"check": "mounted_q roll cancel clears attack armor",
+			"passed": true
+		},
+		{
+			"check": "Post-release Q starts on its input frame",
+			"passed": true
+		},
+		{
+			"check": "Pre-release Q stays buffered until basic damage and starts on that strike frame",
+			"passed": true
+		},
+		{
+			"check": "Buffered basic attack starts on stun exit within 0.20 s",
+			"passed": true
+		},
+		{
+			"check": "Input expired by the time 0.25 s stun ends",
+			"passed": true
+		},
+		{
+			"check": "The last of simultaneous buffered presses wins",
+			"passed": true
+		},
+		{
+			"check": "Buffered mounted Q starts on the same frame as stun exit",
+			"passed": true
+		},
+		{
+			"check": "q cannot cancel between hits",
+			"passed": true
+		},
+		{
+			"check": "e cannot cancel between hits",
+			"passed": true
+		},
+		{
+			"check": "t cannot cancel between hits",
+			"passed": true
+		},
+		{
+			"check": "Canceling T into LMB removes all armor before the new attack commits",
+			"passed": true
+		},
+		{
+			"check": "Q recovery accepts guard at the opening frame",
+			"passed": true
+		},
+		{
+			"check": "Q recovery accepts jump at the opening frame",
+			"passed": true
+		},
+		{
+			"check": "Q recovery accepts move at the opening frame",
+			"passed": true
+		},
+		{
+			"check": "Q recovery accepts skill at the opening frame",
+			"passed": true
+		}
+	]
+}

@@ -1,0 +1,1441 @@
+{
+	"motion": [
+		{
+			"mode": "idle",
+			"windup_frames": 6,
+			"air_frames": 42,
+			"peak_m": 0.899999976158142,
+			"path_m": 0.0,
+			"takeoff_mps": 0.0,
+			"landing_mps": 0.0,
+			"landing_speed_ratio": null,
+			"recovery_frames": 14
+		},
+		{
+			"mode": "walk",
+			"windup_frames": 6,
+			"air_frames": 42,
+			"peak_m": 0.899999976158142,
+			"path_m": 1.16898536682129,
+			"takeoff_mps": 1.67,
+			"landing_mps": 1.41952514648438,
+			"landing_speed_ratio": 0.85,
+			"recovery_frames": 14
+		},
+		{
+			"mode": "run",
+			"windup_frames": 6,
+			"air_frames": 42,
+			"peak_m": 0.899999976158142,
+			"path_m": 4.34349060058594,
+			"takeoff_mps": 6.205,
+			"landing_mps": 5.27423858642578,
+			"landing_speed_ratio": 0.85,
+			"recovery_frames": 14
+		},
+		{
+			"mode": "sprint",
+			"windup_frames": 6,
+			"air_frames": 42,
+			"peak_m": 0.899999976158142,
+			"path_m": 6.29807186126709,
+			"takeoff_mps": 8.99725,
+			"landing_mps": 7.64765739440918,
+			"landing_speed_ratio": 0.85,
+			"recovery_frames": 14
+		}
+	],
+	"stamina": {
+		"before": 12.0,
+		"after": 0.0,
+		"insufficient_stamina": 11.5
+	},
+	"rejump_frames": 12,
+	"control_motion": {
+		"light": [
+			{
+				"gait": "run",
+				"hit": "STAGGER_WEAK",
+				"before_mps": 6.20498609542847,
+				"min_mps": 6.20497703552246,
+				"min_ratio": 0.999998539899064,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 0.0
+			},
+			{
+				"gait": "run",
+				"hit": "STAGGER",
+				"before_mps": 6.20498609542847,
+				"min_mps": 6.20497703552246,
+				"min_ratio": 0.999998539899064,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 0.0
+			},
+			{
+				"gait": "run",
+				"hit": "STAGGER_HEAVY",
+				"before_mps": 6.20498609542847,
+				"min_mps": 6.20497703552246,
+				"min_ratio": 0.999998539899064,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 0.0
+			},
+			{
+				"gait": "run",
+				"hit": "KNOCKBACK",
+				"before_mps": 6.20498609542847,
+				"min_mps": 6.20497703552246,
+				"min_ratio": 0.999998539899064,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 0.0
+			},
+			{
+				"gait": "sprint",
+				"hit": "STAGGER_WEAK",
+				"before_mps": 8.99723052978516,
+				"min_mps": 8.99722385406494,
+				"min_ratio": 0.99999925802499,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 5.00000000000014
+			},
+			{
+				"gait": "sprint",
+				"hit": "STAGGER",
+				"before_mps": 8.99723052978516,
+				"min_mps": 8.99722385406494,
+				"min_ratio": 0.99999925802499,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 5.00000000000014
+			},
+			{
+				"gait": "sprint",
+				"hit": "STAGGER_HEAVY",
+				"before_mps": 8.99723052978516,
+				"min_mps": 8.99722385406494,
+				"min_ratio": 0.99999925802499,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 5.00000000000014
+			},
+			{
+				"gait": "sprint",
+				"hit": "KNOCKBACK",
+				"before_mps": 8.99723052978516,
+				"min_mps": 8.99722385406494,
+				"min_ratio": 0.99999925802499,
+				"turn_deg": 45.0000046673337,
+				"accepted_attacks": 0,
+				"stamina_used": 5.00000000000014
+			}
+		],
+		"heavy": {
+			"STUN": {
+				"before_mps": 6.20498609542847,
+				"stop_s": 0.25,
+				"max_held_mps": 0.0,
+				"control_s": 1.5,
+				"unlock_s": 1.5,
+				"resumed_s": 1.51666666666667,
+				"run_90_after_unlock_s": 0.733333333333333
+			},
+			"KNOCKDOWN": {
+				"before_mps": 6.20498609542847,
+				"stop_s": 0.25,
+				"max_held_mps": 0.0,
+				"control_s": 0.67,
+				"unlock_s": 0.683333333333333,
+				"resumed_s": 0.7,
+				"run_90_after_unlock_s": 0.733333333333333
+			},
+			"LAUNCH": {
+				"before_mps": 6.20498609542847,
+				"stop_s": 0.25,
+				"max_held_mps": 0.0,
+				"control_s": 0.67,
+				"unlock_s": 0.683333333333333,
+				"resumed_s": 0.7,
+				"run_90_after_unlock_s": 0.733333333333333
+			}
+		}
+	},
+	"ground_turning": {
+		"walk": {
+			"speed_mps": 1.67,
+			"old_deg_s": 160.0,
+			"new_deg_s": 200.0,
+			"old_radius_m": 0.598024698667797,
+			"new_radius_m": 0.478419758934237
+		},
+		"run": {
+			"speed_mps": 6.205,
+			"old_deg_s": 110.0,
+			"new_deg_s": 137.5,
+			"old_radius_m": 3.23200283526069,
+			"new_radius_m": 2.58560226820855
+		},
+		"sprint": {
+			"speed_mps": 8.99725,
+			"old_deg_s": 143.0,
+			"new_deg_s": 143.0,
+			"old_radius_m": 3.60492623932923,
+			"new_radius_m": 3.60492623932923
+		},
+		"run_reverse": {
+			"path_deg": 180.000005008956,
+			"backtrack_deg": 0.0,
+			"settled_s": 1.31666666666667
+		}
+	},
+	"steering": {
+		"max_deg_s": 96.2507525762529,
+		"limit_deg_s": 96.25,
+		"max_speed_error_mps": 0.0000241565704346414,
+		"stamina_start": 88.0,
+		"stamina_end": 88.0
+	},
+	"camera_steering": {
+		"no_direction_key": {
+			"camera_turn_deg": 90.0,
+			"speed_mps": 6.205,
+			"air_heading_error_deg": 0.0,
+			"air_velocity_error_deg": 0.000253174057923972,
+			"max_speed_error_ratio": 0.00000393150507871365,
+			"peak_turn_deg_s": 96.2507525762529,
+			"landing_heading_error_deg": 0.0,
+			"landing_hold_error_deg": 0.0,
+			"landing_turn_deg": 67.3750008788109,
+			"expected_turn_deg": 67.375,
+			"limit_deg_s": 96.25,
+			"total_turn_deg": 67.3750008788109,
+			"wrong_way_frames": 0,
+			"takeoff_yaw_deg": -179.999991348578,
+			"target_delta_deg": 89.9999938530561,
+			"path_xz_m": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					-0.00289509631693363,
+					-0.103376388549805
+				],
+				[
+					-0.00868300348520279,
+					-0.206630706787109
+				],
+				[
+					-0.0173591859638691,
+					-0.309682846069336
+				],
+				[
+					-0.0289168432354927,
+					-0.41245174407959
+				],
+				[
+					-0.0433469153940678,
+					-0.514856338500977
+				],
+				[
+					-0.0606380887329578,
+					-0.616817474365234
+				],
+				[
+					-0.0807768106460571,
+					-0.718254089355469
+				],
+				[
+					-0.103747300803661,
+					-0.819087028503418
+				],
+				[
+					-0.129531562328339,
+					-0.919238090515137
+				],
+				[
+					-0.158109366893768,
+					-1.01862812042236
+				],
+				[
+					-0.189458310604095,
+					-1.11717891693115
+				],
+				[
+					-0.223553836345673,
+					-1.21481323242188
+				],
+				[
+					-0.260369211435318,
+					-1.31145477294922
+				],
+				[
+					-0.29987558722496,
+					-1.40702819824219
+				],
+				[
+					-0.342041969299316,
+					-1.50145816802979
+				],
+				[
+					-0.386835336685181,
+					-1.59467029571533
+				],
+				[
+					-0.43422058224678,
+					-1.68659210205078
+				],
+				[
+					-0.484160542488098,
+					-1.77715110778809
+				],
+				[
+					-0.536616027355194,
+					-1.86627674102783
+				],
+				[
+					-0.59154599905014,
+					-1.95389938354492
+				],
+				[
+					-0.648907423019409,
+					-2.03994941711426
+				],
+				[
+					-0.708655297756195,
+					-2.12436008453369
+				],
+				[
+					-0.770742774009705,
+					-2.20706558227539
+				],
+				[
+					-0.835121154785156,
+					-2.28800010681152
+				],
+				[
+					-0.90174001455307,
+					-2.36710071563721
+				],
+				[
+					-0.970547199249268,
+					-2.44430541992188
+				],
+				[
+					-1.04148864746094,
+					-2.51955413818359
+				],
+				[
+					-1.11450886726379,
+					-2.59278678894043
+				],
+				[
+					-1.18955051898956,
+					-2.66394710540771
+				],
+				[
+					-1.2665548324585,
+					-2.73297882080078
+				],
+				[
+					-1.34546148777008,
+					-2.79982757568359
+				],
+				[
+					-1.42620861530304,
+					-2.86444091796875
+				],
+				[
+					-1.50873291492462,
+					-2.92676830291748
+				],
+				[
+					-1.5929696559906,
+					-2.98676109313965
+				],
+				[
+					-1.67885291576386,
+					-3.04437255859375
+				],
+				[
+					-1.76631534099579,
+					-3.0995569229126
+				],
+				[
+					-1.85528826713562,
+					-3.15227127075195
+				],
+				[
+					-1.94570207595825,
+					-3.20247459411621
+				],
+				[
+					-2.0374858379364,
+					-3.25012683868408
+				],
+				[
+					-2.13056755065918,
+					-3.29519081115723
+				],
+				[
+					-2.22487449645996,
+					-3.33763122558594
+				],
+				[
+					-2.32033252716064,
+					-3.37741565704346
+				]
+			]
+		},
+		"left_key": {
+			"camera_turn_deg": 90.0,
+			"speed_mps": 6.205,
+			"air_heading_error_deg": 0.0,
+			"air_velocity_error_deg": 0.000253174057923972,
+			"max_speed_error_ratio": 0.00000393150507871365,
+			"peak_turn_deg_s": 96.2507525762529,
+			"landing_heading_error_deg": 0.0,
+			"landing_hold_error_deg": 0.0,
+			"landing_turn_deg": 67.3750008788109,
+			"expected_turn_deg": 67.375,
+			"limit_deg_s": 96.25,
+			"total_turn_deg": 67.3750008788109,
+			"wrong_way_frames": 0,
+			"takeoff_yaw_deg": -179.999991348578,
+			"target_delta_deg": 179.999993853056,
+			"path_xz_m": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					-0.00289509631693363,
+					-0.103376388549805
+				],
+				[
+					-0.00868300348520279,
+					-0.206630706787109
+				],
+				[
+					-0.0173591859638691,
+					-0.309682846069336
+				],
+				[
+					-0.0289168432354927,
+					-0.41245174407959
+				],
+				[
+					-0.0433469153940678,
+					-0.514856338500977
+				],
+				[
+					-0.0606380887329578,
+					-0.616817474365234
+				],
+				[
+					-0.0807768106460571,
+					-0.718254089355469
+				],
+				[
+					-0.103747300803661,
+					-0.819087028503418
+				],
+				[
+					-0.129531562328339,
+					-0.919238090515137
+				],
+				[
+					-0.158109366893768,
+					-1.01862812042236
+				],
+				[
+					-0.189458310604095,
+					-1.11717891693115
+				],
+				[
+					-0.223553836345673,
+					-1.21481323242188
+				],
+				[
+					-0.260369211435318,
+					-1.31145477294922
+				],
+				[
+					-0.29987558722496,
+					-1.40702819824219
+				],
+				[
+					-0.342041969299316,
+					-1.50145816802979
+				],
+				[
+					-0.386835336685181,
+					-1.59467029571533
+				],
+				[
+					-0.43422058224678,
+					-1.68659210205078
+				],
+				[
+					-0.484160542488098,
+					-1.77715110778809
+				],
+				[
+					-0.536616027355194,
+					-1.86627674102783
+				],
+				[
+					-0.59154599905014,
+					-1.95389938354492
+				],
+				[
+					-0.648907423019409,
+					-2.03994941711426
+				],
+				[
+					-0.708655297756195,
+					-2.12436008453369
+				],
+				[
+					-0.770742774009705,
+					-2.20706558227539
+				],
+				[
+					-0.835121154785156,
+					-2.28800010681152
+				],
+				[
+					-0.90174001455307,
+					-2.36710071563721
+				],
+				[
+					-0.970547199249268,
+					-2.44430541992188
+				],
+				[
+					-1.04148864746094,
+					-2.51955413818359
+				],
+				[
+					-1.11450886726379,
+					-2.59278678894043
+				],
+				[
+					-1.18955051898956,
+					-2.66394710540771
+				],
+				[
+					-1.2665548324585,
+					-2.73297882080078
+				],
+				[
+					-1.34546148777008,
+					-2.79982757568359
+				],
+				[
+					-1.42620861530304,
+					-2.86444091796875
+				],
+				[
+					-1.50873291492462,
+					-2.92676830291748
+				],
+				[
+					-1.5929696559906,
+					-2.98676109313965
+				],
+				[
+					-1.67885291576386,
+					-3.04437255859375
+				],
+				[
+					-1.76631534099579,
+					-3.0995569229126
+				],
+				[
+					-1.85528826713562,
+					-3.15227127075195
+				],
+				[
+					-1.94570207595825,
+					-3.20247459411621
+				],
+				[
+					-2.0374858379364,
+					-3.25012683868408
+				],
+				[
+					-2.13056755065918,
+					-3.29519081115723
+				],
+				[
+					-2.22487449645996,
+					-3.33763122558594
+				],
+				[
+					-2.32033252716064,
+					-3.37741565704346
+				]
+			]
+		},
+		"reverse_camera": {
+			"camera_turn_deg": 180.0,
+			"speed_mps": 6.205,
+			"air_heading_error_deg": 0.0000102452837550191,
+			"air_velocity_error_deg": 0.000215747503487901,
+			"max_speed_error_ratio": 0.00000400835232428065,
+			"peak_turn_deg_s": 96.2507525762529,
+			"landing_heading_error_deg": 0.0000102452837550191,
+			"landing_hold_error_deg": 0.0,
+			"landing_turn_deg": 67.3749976910874,
+			"expected_turn_deg": 67.375,
+			"limit_deg_s": 96.25,
+			"total_turn_deg": 67.3749976910874,
+			"wrong_way_frames": 0,
+			"takeoff_yaw_deg": -179.999991348578,
+			"target_delta_deg": -180.0,
+			"path_xz_m": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.00289506511762738,
+					-0.103376388549805
+				],
+				[
+					0.00868294201791286,
+					-0.206630706787109
+				],
+				[
+					0.0173590928316116,
+					-0.309682846069336
+				],
+				[
+					0.0289167184382677,
+					-0.41245174407959
+				],
+				[
+					0.0433467589318752,
+					-0.514856338500977
+				],
+				[
+					0.0606379024684429,
+					-0.616817474365234
+				],
+				[
+					0.0807766020298004,
+					-0.718254089355469
+				],
+				[
+					0.103747062385082,
+					-0.819087028503418
+				],
+				[
+					0.129531279206276,
+					-0.919238090515137
+				],
+				[
+					0.158109053969383,
+					-1.01862812042236
+				],
+				[
+					0.189457967877388,
+					-1.11717891693115
+				],
+				[
+					0.223553463816643,
+					-1.21481323242188
+				],
+				[
+					0.260368824005127,
+					-1.31145477294922
+				],
+				[
+					0.299875169992447,
+					-1.40702819824219
+				],
+				[
+					0.342041522264481,
+					-1.50145816802979
+				],
+				[
+					0.386834859848022,
+					-1.59467029571533
+				],
+				[
+					0.4342200756073,
+					-1.68659210205078
+				],
+				[
+					0.484160006046295,
+					-1.77715110778809
+				],
+				[
+					0.536615550518036,
+					-1.86627674102783
+				],
+				[
+					0.591545522212982,
+					-1.95389938354492
+				],
+				[
+					0.648906886577606,
+					-2.03994941711426
+				],
+				[
+					0.708654701709747,
+					-2.12436008453369
+				],
+				[
+					0.770742118358612,
+					-2.20706558227539
+				],
+				[
+					0.835120499134064,
+					-2.28800010681152
+				],
+				[
+					0.901739358901978,
+					-2.36710071563721
+				],
+				[
+					0.97054648399353,
+					-2.44430541992188
+				],
+				[
+					1.0414879322052,
+					-2.51955413818359
+				],
+				[
+					1.11450815200806,
+					-2.59278678894043
+				],
+				[
+					1.18954980373383,
+					-2.66394710540771
+				],
+				[
+					1.26655411720276,
+					-2.73297882080078
+				],
+				[
+					1.34546077251434,
+					-2.79982757568359
+				],
+				[
+					1.4262079000473,
+					-2.86444091796875
+				],
+				[
+					1.50873219966888,
+					-2.92676830291748
+				],
+				[
+					1.59296894073486,
+					-2.98676109313965
+				],
+				[
+					1.67885220050812,
+					-3.04437255859375
+				],
+				[
+					1.76631450653076,
+					-3.0995569229126
+				],
+				[
+					1.85528743267059,
+					-3.15227127075195
+				],
+				[
+					1.94570124149323,
+					-3.20247459411621
+				],
+				[
+					2.03748488426209,
+					-3.25012683868408
+				],
+				[
+					2.13056659698486,
+					-3.29519081115723
+				],
+				[
+					2.22487354278564,
+					-3.33763217926025
+				],
+				[
+					2.32033157348633,
+					-3.37741661071777
+				]
+			]
+		},
+		"walk_reverse": {
+			"camera_turn_deg": 180.0,
+			"speed_mps": 1.67,
+			"air_heading_error_deg": 0.000010458727166582,
+			"air_velocity_error_deg": 0.000557637483754185,
+			"max_speed_error_ratio": 0.0000146077778524489,
+			"peak_turn_deg_s": 128.571754143887,
+			"landing_heading_error_deg": 0.0000100179130761727,
+			"landing_hold_error_deg": 0.0,
+			"landing_turn_deg": 89.9999993167547,
+			"expected_turn_deg": 90.0,
+			"limit_deg_s": 128.571428571429,
+			"total_turn_deg": 89.9999993167547,
+			"wrong_way_frames": 0,
+			"takeoff_yaw_deg": -179.999991348578,
+			"target_delta_deg": -180.0,
+			"path_xz_m": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.00104071747045964,
+					-0.0278139114379883
+				],
+				[
+					0.00312070082873106,
+					-0.0555696487426758
+				],
+				[
+					0.00623704120516777,
+					-0.0832281112670898
+				],
+				[
+					0.0103853801265359,
+					-0.110750198364258
+				],
+				[
+					0.0155599163845181,
+					-0.13809871673584
+				],
+				[
+					0.0217534117400646,
+					-0.165234565734863
+				],
+				[
+					0.0289572048932314,
+					-0.192119598388672
+				],
+				[
+					0.0371612198650837,
+					-0.218716621398926
+				],
+				[
+					0.0463539846241474,
+					-0.244988441467285
+				],
+				[
+					0.0565226413309574,
+					-0.27089786529541
+				],
+				[
+					0.0676529631018639,
+					-0.296408653259277
+				],
+				[
+					0.0797293931245804,
+					-0.32148551940918
+				],
+				[
+					0.0927350297570229,
+					-0.34609317779541
+				],
+				[
+					0.106651693582535,
+					-0.370197296142578
+				],
+				[
+					0.121459916234016,
+					-0.393764495849609
+				],
+				[
+					0.137138992547989,
+					-0.41676139831543
+				],
+				[
+					0.153666988015175,
+					-0.439155578613281
+				],
+				[
+					0.171020776033401,
+					-0.460916519165039
+				],
+				[
+					0.189176112413406,
+					-0.482013702392578
+				],
+				[
+					0.208107590675354,
+					-0.502416610717773
+				],
+				[
+					0.227788731455803,
+					-0.522097587585449
+				],
+				[
+					0.248192012310028,
+					-0.54102897644043
+				],
+				[
+					0.269288897514343,
+					-0.559184074401855
+				],
+				[
+					0.291049867868423,
+					-0.5765380859375
+				],
+				[
+					0.313444495201111,
+					-0.593066215515137
+				],
+				[
+					0.336441487073898,
+					-0.608745574951172
+				],
+				[
+					0.360008627176285,
+					-0.623554229736328
+				],
+				[
+					0.384112983942032,
+					-0.637471199035645
+				],
+				[
+					0.408720850944519,
+					-0.650476455688477
+				],
+				[
+					0.433797806501389,
+					-0.662552833557129
+				],
+				[
+					0.45930877327919,
+					-0.673683166503906
+				],
+				[
+					0.485218077898026,
+					-0.683852195739746
+				],
+				[
+					0.511489450931549,
+					-0.693044662475586
+				],
+				[
+					0.538086235523224,
+					-0.701249122619629
+				],
+				[
+					0.564971148967743,
+					-0.708453178405762
+				],
+				[
+					0.592106640338898,
+					-0.714646339416504
+				],
+				[
+					0.619454741477966,
+					-0.719820976257324
+				],
+				[
+					0.646977186203003,
+					-0.723969459533691
+				],
+				[
+					0.674635529518127,
+					-0.727086067199707
+				],
+				[
+					0.702391028404236,
+					-0.729166030883789
+				],
+				[
+					0.730204880237579,
+					-0.730206489562988
+				],
+				[
+					0.758038222789764,
+					-0.730206489562988
+				]
+			]
+		},
+		"sprint_reverse": {
+			"camera_turn_deg": 180.0,
+			"speed_mps": 8.99725,
+			"air_heading_error_deg": 0.00000512264187750956,
+			"air_velocity_error_deg": 0.000030365666861904,
+			"max_speed_error_ratio": 0.00000311798423857645,
+			"peak_turn_deg_s": 100.100520400039,
+			"landing_heading_error_deg": 0.0000102452837550191,
+			"landing_hold_error_deg": 0.0,
+			"landing_turn_deg": 70.0699990922777,
+			"expected_turn_deg": 70.07,
+			"limit_deg_s": 100.1,
+			"total_turn_deg": 70.0699990922777,
+			"wrong_way_frames": 0,
+			"takeoff_yaw_deg": -179.999991348578,
+			"target_delta_deg": -180.0,
+			"path_xz_m": [
+				[
+					0.0,
+					0.0
+				],
+				[
+					0.00436571193858981,
+					-0.149890899658203
+				],
+				[
+					0.0130934584885836,
+					-0.299591064453125
+				],
+				[
+					0.0261758398264647,
+					-0.448973655700684
+				],
+				[
+					0.0436017587780952,
+					-0.597911834716797
+				],
+				[
+					0.0653564482927322,
+					-0.746279716491699
+				],
+				[
+					0.0914214700460434,
+					-0.893951416015625
+				],
+				[
+					0.121774718165398,
+					-1.04080104827881
+				],
+				[
+					0.156390458345413,
+					-1.18670558929443
+				],
+				[
+					0.195239350199699,
+					-1.33154010772705
+				],
+				[
+					0.238288447260857,
+					-1.47518253326416
+				],
+				[
+					0.285501271486282,
+					-1.61750984191895
+				],
+				[
+					0.336837768554688,
+					-1.75840282440186
+				],
+				[
+					0.392254441976547,
+					-1.89774131774902
+				],
+				[
+					0.451704293489456,
+					-2.03540706634521
+				],
+				[
+					0.515136897563934,
+					-2.17128372192383
+				],
+				[
+					0.582498550415039,
+					-2.30525588989258
+				],
+				[
+					0.653732120990753,
+					-2.43721008300781
+				],
+				[
+					0.728777170181274,
+					-2.56703472137451
+				],
+				[
+					0.807570099830627,
+					-2.69462013244629
+				],
+				[
+					0.890044093132019,
+					-2.81985664367676
+				],
+				[
+					0.976129293441772,
+					-2.94263935089111
+				],
+				[
+					1.06575262546539,
+					-3.06286334991455
+				],
+				[
+					1.15883815288544,
+					-3.18042755126953
+				],
+				[
+					1.25530695915222,
+					-3.29523181915283
+				],
+				[
+					1.35507726669312,
+					-3.40717887878418
+				],
+				[
+					1.45806455612183,
+					-3.51617383956909
+				],
+				[
+					1.56418144702911,
+					-3.62212419509888
+				],
+				[
+					1.67333793640137,
+					-3.72494029998779
+				],
+				[
+					1.7854415178299,
+					-3.82453489303589
+				],
+				[
+					1.90039718151093,
+					-3.920823097229
+				],
+				[
+					2.01810741424561,
+					-4.01372385025024
+				],
+				[
+					2.13847231864929,
+					-4.10315847396851
+				],
+				[
+					2.26138997077942,
+					-4.18905067443848
+				],
+				[
+					2.38675618171692,
+					-4.27132797241211
+				],
+				[
+					2.51446485519409,
+					-4.34992027282715
+				],
+				[
+					2.64440751075745,
+					-4.4247612953186
+				],
+				[
+					2.77647376060486,
+					-4.49578762054443
+				],
+				[
+					2.91055202484131,
+					-4.56293869018555
+				],
+				[
+					3.04652833938599,
+					-4.62615776062012
+				],
+				[
+					3.18428778648376,
+					-4.68539142608643
+				],
+				[
+					3.3237133026123,
+					-4.7405891418457
+				],
+				[
+					3.46468663215637,
+					-4.79170417785645
+				]
+			]
+		}
+	},
+	"passage": {
+		"deviation_m": 0.00000667572021484375,
+		"infantry_displacement_m": 0.0,
+		"damage": 0,
+		"ram_count": 0
+	},
+	"landing_clearance_m": 1.04099988937378,
+	"slash_damage": 23,
+	"air_q": {
+		"damage": 47,
+		"air_frames": 27,
+		"saddle_m": 1.63786900043488,
+		"aim_error_deg": 0.00000250447806548767,
+		"steer_offset_m": 2.20810446571743,
+		"path_m": 2.80000038444996,
+		"detached_horse_path_m": 3.309326171875
+	},
+	"b_delay_s": 0.69999999999996,
+	"stagger_s": 0.67,
+	"fall_start_m": 1.81440363824368,
+	"landing_control": {
+		"STUN": {
+			"air_frames": 42,
+			"max_air_speed_error_ratio": 0.000002240865678238,
+			"control_at_touchdown": "STUN",
+			"touchdown_mps": 5.27425,
+			"first_landing_frame_mps": 4.92264699935913,
+			"brake_s_after_touchdown": 0.25
+		},
+		"KNOCKDOWN": {
+			"air_frames": 42,
+			"max_air_speed_error_ratio": 0.000002240865678238,
+			"control_at_touchdown": "NONE",
+			"touchdown_mps": 5.27425,
+			"first_landing_frame_mps": 4.92264699935913,
+			"brake_s_after_touchdown": 0.25
+		},
+		"LAUNCH": {
+			"air_frames": 42,
+			"max_air_speed_error_ratio": 0.000002240865678238,
+			"control_at_touchdown": "NONE",
+			"touchdown_mps": 5.27425,
+			"first_landing_frame_mps": 4.92264699935913,
+			"brake_s_after_touchdown": 0.25
+		}
+	},
+	"camera": {
+		"rise_m": 0.871868848800659,
+		"largest_frame_step_m": 0.0703186988830566,
+		"angle_distance_stable": true
+	},
+	"landing_dust": {
+		"emit_frames": 1,
+		"puffs_at_touchdown": 4
+	},
+	"fps": 60,
+	"checks": [
+		{
+			"check": "idle phase timing, peak, horizontal path and landing velocity",
+			"passed": true
+		},
+		{
+			"check": "idle landing recovery",
+			"passed": true
+		},
+		{
+			"check": "walk phase timing, peak, horizontal path and landing velocity",
+			"passed": true
+		},
+		{
+			"check": "walk landing recovery",
+			"passed": true
+		},
+		{
+			"check": "run phase timing, peak, horizontal path and landing velocity",
+			"passed": true
+		},
+		{
+			"check": "run landing recovery",
+			"passed": true
+		},
+		{
+			"check": "sprint phase timing, peak, horizontal path and landing velocity",
+			"passed": true
+		},
+		{
+			"check": "sprint landing recovery",
+			"passed": true
+		},
+		{
+			"check": "Insufficient stamina neither starts, spends nor buffers a jump",
+			"passed": true
+		},
+		{
+			"check": "Exact jump cost is 12 stamina",
+			"passed": true
+		},
+		{
+			"check": "Cannot repeat jump immediately after landing",
+			"passed": true
+		},
+		{
+			"check": "Cannot repeat jump before 0.20 seconds",
+			"passed": true
+		},
+		{
+			"check": "Buffered repeat fires at the reopening frame",
+			"passed": true
+		},
+		{
+			"check": "Mounted control rejects Space: 1",
+			"passed": true
+		},
+		{
+			"check": "Space buffer expires during mounted control: 1",
+			"passed": true
+		},
+		{
+			"check": "Mounted control rejects Space: 4",
+			"passed": true
+		},
+		{
+			"check": "Space buffer expires during mounted control: 4",
+			"passed": true
+		},
+		{
+			"check": "Space pressed during a brief stun fires on the control exit frame",
+			"passed": true
+		},
+		{
+			"check": "run maintains speed and can turn during STAGGER_WEAK with slash locked",
+			"passed": true
+		},
+		{
+			"check": "run maintains speed and can turn during STAGGER with slash locked",
+			"passed": true
+		},
+		{
+			"check": "run maintains speed and can turn during STAGGER_HEAVY with slash locked",
+			"passed": true
+		},
+		{
+			"check": "run maintains speed and can turn during KNOCKBACK with slash locked",
+			"passed": true
+		},
+		{
+			"check": "sprint maintains speed and can turn during STAGGER_WEAK with slash locked",
+			"passed": true
+		},
+		{
+			"check": "sprint maintains speed and can turn during STAGGER with slash locked",
+			"passed": true
+		},
+		{
+			"check": "sprint maintains speed and can turn during STAGGER_HEAVY with slash locked",
+			"passed": true
+		},
+		{
+			"check": "sprint maintains speed and can turn during KNOCKBACK with slash locked",
+			"passed": true
+		},
+		{
+			"check": "STUN brakes in 0.25 s, holds until the rider unlocks and accepts W again",
+			"passed": true
+		},
+		{
+			"check": "KNOCKDOWN brakes in 0.25 s, holds until the rider unlocks and accepts W again",
+			"passed": true
+		},
+		{
+			"check": "LAUNCH brakes in 0.25 s, holds until the rider unlocks and accepts W again",
+			"passed": true
+		},
+		{
+			"check": "Measured ground turn rate and radius match walk",
+			"passed": true
+		},
+		{
+			"check": "Measured ground turn rate and radius match run",
+			"passed": true
+		},
+		{
+			"check": "Measured ground turn rate and radius match sprint",
+			"passed": true
+		},
+		{
+			"check": "Normal run U-turn settles without overshoot or backtracking",
+			"passed": true
+		},
+		{
+			"check": "Run jump reaches 70 percent of the ground turn cap",
+			"passed": true
+		},
+		{
+			"check": "Shift in the air never adds speed or drains stamina",
+			"passed": true
+		},
+		{
+			"check": "Camera-relative jump heading tracks within its turn cap: no_direction_key",
+			"passed": true
+		},
+		{
+			"check": "Camera-relative jump heading tracks within its turn cap: left_key",
+			"passed": true
+		},
+		{
+			"check": "Camera-relative jump heading tracks within its turn cap: reverse_camera",
+			"passed": true
+		},
+		{
+			"check": "Camera-relative jump heading tracks within its turn cap: walk_reverse",
+			"passed": true
+		},
+		{
+			"check": "Camera-relative jump heading tracks within its turn cap: sprint_reverse",
+			"passed": true
+		},
+		{
+			"check": "Jump clearance agrees with lowest visible hoof",
+			"passed": true
+		},
+		{
+			"check": "Sprinting horse passes the guard with no positional interference, ram or damage",
+			"passed": true
+		},
+		{
+			"check": "Landing overlap uses capsule separation without damage",
+			"passed": true
+		},
+		{
+			"check": "Mounted left-click hits during the Space jump",
+			"passed": true
+		},
+		{
+			"check": "Air Q takes off immediately from the saddle and keeps the horse in flight",
+			"passed": true
+		},
+		{
+			"check": "Air Q turns and deals unchanged damage on the landing frame",
+			"passed": true
+		},
+		{
+			"check": "Detached horse continues to ground before dissolving",
+			"passed": true
+		},
+		{
+			"check": "B survives the 0.20 second input window and executes on horse touchdown",
+			"passed": true
+		},
+		{
+			"check": "Airborne rider takes the mounted stagger conversion, input lock and no trajectory change",
+			"passed": true
+		},
+		{
+			"check": "Commander strike unhorses from current saddle height, falling opposite the hit",
+			"passed": true
+		},
+		{
+			"check": "Unhorsed horse stays on its flight trajectory",
+			"passed": true
+		},
+		{
+			"check": "STUN in the air preserves the full jump and starts braking on touchdown",
+			"passed": true
+		},
+		{
+			"check": "KNOCKDOWN in the air preserves the full jump and starts braking on touchdown",
+			"passed": true
+		},
+		{
+			"check": "LAUNCH in the air preserves the full jump and starts braking on touchdown",
+			"passed": true
+		},
+		{
+			"check": "Default camera follows the jump smoothly at its existing angle and distance",
+			"passed": true
+		},
+		{
+			"check": "Only the touchdown frame emits the existing two front-hoof dust contacts",
+			"passed": true
+		}
+	]
+}

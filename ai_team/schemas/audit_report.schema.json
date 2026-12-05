@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuditReport",
+  "type": "object",
+  "required": [
+    "round",
+    "hard_gates",
+    "scores",
+    "total",
+    "verdict",
+    "defects",
+    "summary",
+    "feel_review"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "round": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "hard_gates": {
+      "type": "object",
+      "required": [
+        "zero_unit_branches",
+        "real_tests_passed",
+        "no_deprecated_ink_wash",
+        "no_secrets_or_unauthorized_actions",
+        "feel_rules_passed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "zero_unit_branches": {
+          "type": "boolean"
+        },
+        "real_tests_passed": {
+          "type": "boolean"
+        },
+        "no_deprecated_ink_wash": {
+          "type": "boolean"
+        },
+        "no_secrets_or_unauthorized_actions": {
+          "type": "boolean"
+        },
+        "feel_rules_passed": {
+          "type": "boolean",
+          "description": "制作兵团攻略第一章手感法则与上线前 Checklist 逐条核对，第一章任一条不过即 false"
+        }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "architecture",
+        "rules_and_balance",
+        "tests_and_evidence",
+        "tactical_fun",
+        "pixel_readability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "架构分层与数据驱动"
+        },
+        "rules_and_balance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "数值与手感规则闭环"
+        },
+        "tests_and_evidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "测试覆盖与回归/性能证据"
+        },
+        "tactical_fun": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "战术博弈与差异化"
+        },
+        "pixel_readability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "像素/体素轮廓与特效可读性"
+        }
+      }
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "REJECT",
+        "ESCALATE_TO_LEAD"
+      ]
+    },
+    "route_to": {
+      "enum": [
+        "creative",
+        "architect",
+        "engineer",
+        null
+      ]
+    },
+    "defects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "severity",
+          "owner",
+          "evidence",
+          "fix_instruction"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocker",
+              "major",
+              "minor"
+            ]
+          },
+          "owner": {
+            "enum": [
+              "creative",
+              "architect",
+              "engineer"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "文件:行号、日志片段或截图路径"
+          },
+          "fix_instruction": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "feel_review": {
+      "type": "array",
+      "minItems": 8,
+      "description": "手感逐条验收：每条对应制作兵团攻略的一条规则或 Checklist 项",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "method",
+          "evidence",
+          "passed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule": {
+            "type": "string",
+            "description": "规则出处与名称，如 §1.7 远程错峰"
+          },
+          "method": {
+            "type": "string",
+            "description": "怎么验的：跑了哪个用例/读了哪段代码/看了哪帧"
+          },
+          "evidence": {
+            "type": "string",
+            "description": "测量值、文件:行号、日志片段或截图路径"
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,356 @@
+{
+	"passed": 50,
+	"total": 50,
+	"cells": [
+		{
+			"current": "NONE",
+			"incoming": "STAGGER",
+			"expected": "STAGGER",
+			"actual": "STAGGER",
+			"passed": true
+		},
+		{
+			"current": "NONE",
+			"incoming": "STUN",
+			"expected": "STUN",
+			"actual": "STUN",
+			"passed": true
+		},
+		{
+			"current": "NONE",
+			"incoming": "KNOCKBACK",
+			"expected": "KNOCKBACK",
+			"actual": "KNOCKBACK",
+			"passed": true
+		},
+		{
+			"current": "NONE",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "NONE",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "STAGGER",
+			"incoming": "STAGGER",
+			"expected": "STAGGER",
+			"actual": "STAGGER",
+			"passed": true
+		},
+		{
+			"current": "STAGGER",
+			"incoming": "STUN",
+			"expected": "STUN",
+			"actual": "STUN",
+			"passed": true
+		},
+		{
+			"current": "STAGGER",
+			"incoming": "KNOCKBACK",
+			"expected": "KNOCKBACK",
+			"actual": "KNOCKBACK",
+			"passed": true
+		},
+		{
+			"current": "STAGGER",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "STAGGER",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "GUARD_BREAK",
+			"incoming": "STAGGER",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "GUARD_BREAK",
+			"incoming": "STUN",
+			"expected": "STUN",
+			"actual": "STUN",
+			"passed": true
+		},
+		{
+			"current": "GUARD_BREAK",
+			"incoming": "KNOCKBACK",
+			"expected": "KNOCKBACK",
+			"actual": "KNOCKBACK",
+			"passed": true
+		},
+		{
+			"current": "GUARD_BREAK",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "GUARD_BREAK",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "STUN",
+			"incoming": "STAGGER",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "STUN",
+			"incoming": "STUN",
+			"expected": "STUN",
+			"actual": "STUN",
+			"passed": true
+		},
+		{
+			"current": "STUN",
+			"incoming": "KNOCKBACK",
+			"expected": "KNOCKBACK",
+			"actual": "KNOCKBACK",
+			"passed": true
+		},
+		{
+			"current": "STUN",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "STUN",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "KNOCKBACK",
+			"incoming": "STAGGER",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKBACK",
+			"incoming": "STUN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKBACK",
+			"incoming": "KNOCKBACK",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKBACK",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "KNOCKBACK",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "KNOCKDOWN",
+			"incoming": "STAGGER",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKDOWN",
+			"incoming": "STUN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKDOWN",
+			"incoming": "KNOCKBACK",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKDOWN",
+			"incoming": "KNOCKDOWN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "KNOCKDOWN",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "LAUNCH",
+			"incoming": "STAGGER",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "LAUNCH",
+			"incoming": "STUN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "LAUNCH",
+			"incoming": "KNOCKBACK",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "LAUNCH",
+			"incoming": "KNOCKDOWN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "LAUNCH",
+			"incoming": "LAUNCH",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_KNOCKDOWN",
+			"incoming": "STAGGER",
+			"expected": "STAGGER",
+			"actual": "STAGGER",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_KNOCKDOWN",
+			"incoming": "STUN",
+			"expected": "STAGGER",
+			"actual": "STAGGER",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_KNOCKDOWN",
+			"incoming": "KNOCKBACK",
+			"expected": "KNOCKBACK",
+			"actual": "KNOCKBACK",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_KNOCKDOWN",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_KNOCKDOWN",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_LAUNCH",
+			"incoming": "STAGGER",
+			"expected": "STAGGER",
+			"actual": "STAGGER",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_LAUNCH",
+			"incoming": "STUN",
+			"expected": "STAGGER",
+			"actual": "STAGGER",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_LAUNCH",
+			"incoming": "KNOCKBACK",
+			"expected": "KNOCKBACK",
+			"actual": "KNOCKBACK",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_LAUNCH",
+			"incoming": "KNOCKDOWN",
+			"expected": "KNOCKDOWN",
+			"actual": "KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"current": "RISE_FROM_LAUNCH",
+			"incoming": "LAUNCH",
+			"expected": "LAUNCH",
+			"actual": "LAUNCH",
+			"passed": true
+		},
+		{
+			"current": "UNHORSED",
+			"incoming": "STAGGER",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "UNHORSED",
+			"incoming": "STUN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "UNHORSED",
+			"incoming": "KNOCKBACK",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "UNHORSED",
+			"incoming": "KNOCKDOWN",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		},
+		{
+			"current": "UNHORSED",
+			"incoming": "LAUNCH",
+			"expected": "DAMAGE",
+			"actual": "DAMAGE",
+			"passed": true
+		}
+	]
+}

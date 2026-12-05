@@ -1,0 +1,15 @@
+# Godot
+.godot/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+# 密钥与本机环境
+.env*
+# 运行产物与大文件（不入库）
+ai_team/runs/
+voxel_spike/evidence/
+voxel_spike/out/
+voxel_spike/map/renders/
+tools/godot/
+*.log

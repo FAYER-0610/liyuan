@@ -1,0 +1,431 @@
+{
+	"fps": 60,
+	"states": [
+		{
+			"state": "STAGGER_WEAK",
+			"mounted": false,
+			"expected_s": 0.67,
+			"actual_s": 0.683333333333333,
+			"frames": 41,
+			"expected_m": 0.0,
+			"actual_m": 0.0,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "STAGGER",
+			"mounted": false,
+			"expected_s": 1.0,
+			"actual_s": 1.0,
+			"frames": 60,
+			"expected_m": 0.8,
+			"actual_m": 0.799999237060547,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "STAGGER_HEAVY",
+			"mounted": false,
+			"expected_s": 1.33,
+			"actual_s": 1.33333333333333,
+			"frames": 80,
+			"expected_m": 1.5,
+			"actual_m": 1.5,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "STUN",
+			"mounted": false,
+			"expected_s": 1.5,
+			"actual_s": 1.5,
+			"frames": 90,
+			"expected_m": 0.0,
+			"actual_m": 0.0,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "KNOCKBACK",
+			"mounted": false,
+			"expected_s": 2.2,
+			"actual_s": 2.2,
+			"frames": 132,
+			"expected_m": 2.0,
+			"actual_m": 2.0,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "KNOCKDOWN",
+			"mounted": false,
+			"expected_s": 2.1,
+			"actual_s": 2.1,
+			"frames": 126,
+			"expected_m": 0.8,
+			"actual_m": 0.799999237060547,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "RISE_FROM_KNOCKDOWN",
+			"mounted": false,
+			"expected_s": 0.85,
+			"actual_s": 0.85,
+			"frames": 51,
+			"expected_m": 0.0,
+			"actual_m": 0.0,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "LAUNCH",
+			"mounted": false,
+			"expected_s": 1.3,
+			"actual_s": 1.3,
+			"frames": 78,
+			"expected_m": 1.28,
+			"actual_m": 1.27999973297119,
+			"launch_peak_m": 0.939866780045352,
+			"airborne_pose_peak_m": 1.0135862827301,
+			"passed": true
+		},
+		{
+			"state": "RISE_FROM_LAUNCH",
+			"mounted": false,
+			"expected_s": 1.65,
+			"actual_s": 1.65,
+			"frames": 99,
+			"expected_m": 0.0,
+			"actual_m": 0.0,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "GUARD_BREAK",
+			"mounted": false,
+			"expected_s": 5.0,
+			"actual_s": 5.0,
+			"frames": 300,
+			"expected_m": 0.0,
+			"actual_m": 0.0,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "STAGGER_HEAVY",
+			"mounted": true,
+			"expected_s": 1.66,
+			"actual_s": 1.66666666666667,
+			"frames": 100,
+			"expected_m": 1.5,
+			"actual_m": 1.5,
+			"launch_peak_m": 0.0,
+			"airborne_pose_peak_m": 0.0,
+			"passed": true
+		},
+		{
+			"state": "UNHORSED",
+			"mounted": true,
+			"expected_s": 1.0,
+			"actual_s": 1.0,
+			"frames": 60,
+			"expected_m": null,
+			"actual_m": 0.354659080505371,
+			"along_hit_heading_m": -0.354659080505371,
+			"passed": true
+		}
+	],
+	"checks": [
+		{
+			"check": "RISE_FROM_KNOCKDOWN retains STAGGER_WEAK",
+			"passed": true
+		},
+		{
+			"check": "RISE_FROM_KNOCKDOWN retains STAGGER_HEAVY",
+			"passed": true
+		},
+		{
+			"check": "RISE_FROM_LAUNCH retains STAGGER_WEAK",
+			"passed": true
+		},
+		{
+			"check": "RISE_FROM_LAUNCH retains STAGGER_HEAVY",
+			"passed": true
+		},
+		{
+			"check": "Roll clears STAGGER_WEAK",
+			"passed": true
+		},
+		{
+			"check": "Roll clears STAGGER",
+			"passed": true
+		},
+		{
+			"check": "Roll clears STAGGER_HEAVY",
+			"passed": true
+		},
+		{
+			"check": "Roll clears KNOCKBACK",
+			"passed": true
+		},
+		{
+			"check": "Roll clears GUARD_BREAK",
+			"passed": true
+		},
+		{
+			"check": "Roll refused in STUN",
+			"passed": true
+		},
+		{
+			"check": "Roll refused in KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"check": "Roll refused in LAUNCH",
+			"passed": true
+		},
+		{
+			"check": "Roll refused in RISE_FROM_KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"check": "Control-free damage ends RISE_FROM_KNOCKDOWN",
+			"passed": true
+		},
+		{
+			"check": "Roll refused in RISE_FROM_LAUNCH",
+			"passed": true
+		},
+		{
+			"check": "Control-free damage ends RISE_FROM_LAUNCH",
+			"passed": true
+		},
+		{
+			"check": "Initial knockback locks attacks and movement",
+			"passed": true
+		},
+		{
+			"check": "Late knockback allows guard while locked in place",
+			"passed": true
+		},
+		{
+			"check": "Roll clears late knockback",
+			"passed": true
+		},
+		{
+			"check": "Roll takes damage and resists all staggers",
+			"passed": true
+		},
+		{
+			"check": "Knockdown interrupts roll",
+			"passed": true
+		},
+		{
+			"check": "Roll recovery has no damage immunity",
+			"passed": true
+		},
+		{
+			"check": "Basic attack exits late knockback immediately",
+			"passed": true
+		},
+		{
+			"check": "Skill exits late knockback immediately",
+			"passed": true
+		},
+		{
+			"check": "Skill armor absorbs stagger",
+			"passed": true
+		},
+		{
+			"check": "Knockback interrupts skill",
+			"passed": true
+		},
+		{
+			"check": "T takes knockdown damage without control",
+			"passed": true
+		},
+		{
+			"check": "T armor expires with cast",
+			"passed": true
+		},
+		{
+			"check": "Guard pool after ordinary hit 1",
+			"passed": true
+		},
+		{
+			"check": "Guard pool after ordinary hit 2",
+			"passed": true
+		},
+		{
+			"check": "Guard pool after ordinary hit 3",
+			"passed": true
+		},
+		{
+			"check": "Guard pool after ordinary hit 4",
+			"passed": true
+		},
+		{
+			"check": "Guard pool after ordinary hit 5",
+			"passed": true
+		},
+		{
+			"check": "Depleted guard breaks with timestamp",
+			"passed": true
+		},
+		{
+			"check": "Guard stays at zero during break",
+			"passed": true
+		},
+		{
+			"check": "Guard break expires at half with immediate control",
+			"passed": true
+		},
+		{
+			"check": "Guard waits 1.5 s after last block",
+			"passed": true
+		},
+		{
+			"check": "Guard regenerates 25 points/s",
+			"passed": true
+		},
+		{
+			"check": "Guard-breaking knockback overrides break with block push and no HP damage",
+			"passed": true
+		},
+		{
+			"check": "Commander ignores rear attack",
+			"passed": true
+		},
+		{
+			"check": "Commander AI raises guard for 1.2–2.0 s",
+			"passed": true
+		},
+		{
+			"check": "Commander does not attack while guarding",
+			"passed": true
+		},
+		{
+			"check": "Mounted fixture reaches riding state",
+			"passed": true
+		},
+		{
+			"check": "Mounted knockback reduces to 0.67 s stagger",
+			"passed": true
+		},
+		{
+			"check": "Stagger allows B dismount",
+			"passed": true
+		},
+		{
+			"check": "Q cooldown prevents stagger cleanse and LMB remains blocked",
+			"passed": true
+		},
+		{
+			"check": "LMB refused at 0.20 s of mounted heavy stagger",
+			"passed": true
+		},
+		{
+			"check": "Q clears mounted heavy stagger at 0.20 s",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q successfully takes off",
+			"passed": true
+		},
+		{
+			"check": "During flight mounted Q resists stagger and takes damage",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q lands facing the integrated heading",
+			"passed": true
+		},
+		{
+			"check": "Q cancels mounted sprint",
+			"passed": true
+		},
+		{
+			"check": "Mounted LMB fixture starts slash",
+			"passed": true
+		},
+		{
+			"check": "Q cancels mounted LMB",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q successfully takes off",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q lands facing the integrated heading",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q steers at up to 540 degrees/s",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q turns 90 degrees and lands at least 1.8 m off the straight route",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q path remains 2.80 m with or without steering",
+			"passed": true
+		},
+		{
+			"check": "Mounted Q is refused during stun",
+			"passed": true
+		},
+		{
+			"check": "Mounted stun keeps cast duration, cancels sprint and brakes by 0.25 s",
+			"passed": true
+		},
+		{
+			"check": "Unmount animation, Q lock and all control immunity last 60 frames",
+			"passed": true
+		},
+		{
+			"check": "Unmount displacement reverses hit direction",
+			"passed": true
+		}
+	],
+	"mounted_q": {
+		"straight": {
+			"landing_offset_xz_m": [
+				0.0,
+				2.80000114440918
+			],
+			"landing_direction_xz": [
+				0.0,
+				1.0
+			],
+			"path_m": 2.80000114440918,
+			"max_turn_deg_s": 0.0
+		},
+		"turned": {
+			"landing_offset_xz_m": [
+				2.41221046447754,
+				0.715720176696777
+			],
+			"landing_direction_xz": [
+				1.0,
+				0.0000000000000000612303176911189
+			],
+			"path_m": 2.80000020563602,
+			"max_turn_deg_s": 540.000168706125
+		},
+		"lateral_offset_m": 2.41221046447754,
+		"landing_aim_error_deg": 0.00000000000000350823878194633,
+		"stagger_input_s": 0.2
+	}
+}

@@ -1,0 +1,1401 @@
+{
+	"fps": 60,
+	"measurements": {
+		"roster": {
+			"units": 51,
+			"shield_spears": 24,
+			"hp_each": 135,
+			"guard_each": 40.0
+		},
+		"formations": [
+			{
+				"shape": "一字横阵",
+				"living": 24,
+				"near": 24,
+				"max_error_m": 0.0793858170509338,
+				"heading_error_deg": 0.00000500895613097533,
+				"slot_metadata": true
+			},
+			{
+				"shape": "锋矢",
+				"living": 24,
+				"near": 24,
+				"max_error_m": 0.0764985606074333,
+				"heading_error_deg": 0.00000500895613097533,
+				"slot_metadata": true
+			},
+			{
+				"shape": "方阵",
+				"living": 24,
+				"near": 24,
+				"max_error_m": 0.0696278288960457,
+				"heading_error_deg": 0.00000500895613097533,
+				"slot_metadata": true
+			},
+			{
+				"shape": "圆阵",
+				"living": 24,
+				"near": 24,
+				"max_error_m": 0.078621543943882,
+				"heading_error_deg": 0.00000683018917001275,
+				"slot_metadata": true,
+				"outer": 14,
+				"inner": 10
+			},
+			{
+				"shape": "一字横阵",
+				"living": 17,
+				"near": 17,
+				"max_error_m": 0.077543780207634,
+				"heading_error_deg": 0.00000500895613097533,
+				"slot_metadata": true
+			},
+			{
+				"shape": "锋矢",
+				"living": 17,
+				"near": 17,
+				"max_error_m": 0.0795914083719254,
+				"heading_error_deg": 0.00000500895613097533,
+				"slot_metadata": true
+			},
+			{
+				"shape": "方阵",
+				"living": 17,
+				"near": 17,
+				"max_error_m": 0.070837177336216,
+				"heading_error_deg": 0.00000500895613097533,
+				"slot_metadata": true
+			},
+			{
+				"shape": "圆阵",
+				"living": 17,
+				"near": 17,
+				"max_error_m": 0.073956660926342,
+				"heading_error_deg": 0.00000512264228462056,
+				"slot_metadata": true,
+				"outer": 10,
+				"inner": 7
+			}
+		],
+		"follow_slots": 24,
+		"auto_attack": {
+			"standing_50": {
+				"angle_deg": 50.0,
+				"range_m": 1.79999971389771,
+				"hit_s": 0.183333333333333,
+				"damage": 16,
+				"attacks": 2,
+				"max_body_yaw_deg": 49.999983177539,
+				"max_shield_yaw_deg": 16.1498439811645,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": 1.43204958461831,
+				"return_s": 0.483333333333333,
+				"return_error_deg": 0.00000500895613097533,
+				"tip_to_target_m": 0.377271801233292
+			},
+			"standing_70": {
+				"angle_deg": 70.0,
+				"range_m": 1.79999947547913,
+				"hit_s": -1.0,
+				"damage": 0,
+				"attacks": 0,
+				"max_body_yaw_deg": 0.00000500895613097533,
+				"max_shield_yaw_deg": 0.0,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": -1.0,
+				"return_s": 0.0166666666666667,
+				"return_error_deg": 0.00000500895613097533,
+				"tip_to_target_m": -1.0
+			},
+			"standing_2m": {
+				"angle_deg": 0.0,
+				"range_m": 2.0,
+				"hit_s": 0.15,
+				"damage": 16,
+				"attacks": 2,
+				"max_body_yaw_deg": 0.00000500895613097533,
+				"max_shield_yaw_deg": 33.8501374888272,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": 1.40673114058213,
+				"return_s": 0.0166666666666667,
+				"return_error_deg": 0.00000500895613097533,
+				"tip_to_target_m": 0.505590796470642
+			},
+			"standing_2_4m": {
+				"angle_deg": 50.0,
+				"range_m": 2.40000009536743,
+				"hit_s": -1.0,
+				"damage": 0,
+				"attacks": 0,
+				"max_body_yaw_deg": 50.0000070832011,
+				"max_shield_yaw_deg": 16.1498695943738,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": -1.0,
+				"return_s": 0.483333333333333,
+				"return_error_deg": 0.00000500895613097533,
+				"tip_to_target_m": -1.0
+			},
+			"standing_2_8m": {
+				"angle_deg": 0.0,
+				"range_m": 2.80000019073486,
+				"hit_s": -1.0,
+				"damage": 0,
+				"attacks": 0,
+				"max_body_yaw_deg": 0.00000500895613097533,
+				"max_shield_yaw_deg": 0.0,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": -1.0,
+				"return_s": 0.0166666666666667,
+				"return_error_deg": 0.00000500895613097533,
+				"tip_to_target_m": -1.0
+			},
+			"braced_35": {
+				"angle_deg": 35.0,
+				"range_m": 1.89999985694885,
+				"hit_s": 0.133333333333333,
+				"damage": 8,
+				"attacks": 2,
+				"max_body_yaw_deg": 0.00000500895613097533,
+				"max_shield_yaw_deg": 0.0,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": 0.299836099816436,
+				"return_s": 0.233333333333333,
+				"return_error_deg": 2.8346042779664,
+				"tip_to_target_m": 0.314579606056213,
+				"shaft_crossings": 0
+			},
+			"braced_50": {
+				"angle_deg": 50.0,
+				"range_m": 1.89999985694885,
+				"hit_s": -1.0,
+				"damage": 0,
+				"attacks": 0,
+				"max_body_yaw_deg": 0.00000500895613097533,
+				"max_shield_yaw_deg": 0.000000000000409973187839604,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": -1.0,
+				"return_s": 0.0166666666666667,
+				"return_error_deg": 1.43209045903163,
+				"tip_to_target_m": -1.0
+			},
+			"braced_tip": {
+				"angle_deg": 0.0,
+				"range_m": 2.59999990463257,
+				"hit_s": 0.133333333333333,
+				"damage": 16,
+				"attacks": 2,
+				"max_body_yaw_deg": 0.00000500895613097533,
+				"max_shield_yaw_deg": 0.0,
+				"max_slot_drift_m": 0.0,
+				"aim_error_deg": 1.43208672377193,
+				"return_s": 0.0166666666666667,
+				"return_error_deg": 1.43209120608357,
+				"tip_to_target_m": 0.697373569011688,
+				"shaft_crossings": 0
+			},
+			"rear_rank": {
+				"front_distance_m": 1.24000978469849,
+				"range_m": 2.05999994277954,
+				"hit_s": 0.216666666666667,
+				"damage": 8
+			},
+			"ring_hit_s": {
+				"north": 0.15,
+				"east": 0.166666666666667,
+				"south": 0.2,
+				"west": 0.166666666666667
+			}
+		},
+		"brace": {
+			"lower_s": 0.6,
+			"rise_s": 0.4,
+			"cooldown_s": 3.0,
+			"drift_m": 0.0,
+			"shield": {
+				"min_center_forward_m": 0.151718139648438,
+				"max_center_lateral_m": 0.0000019073486328125,
+				"min_plane_deg": 44.7999831054167,
+				"max_plane_deg": 44.8000073385211,
+				"max_tip_height_m": 0.0120006054639816,
+				"min_tip_forward_m": 0.399998664855957,
+				"max_tip_forward_m": 0.400001525878906,
+				"shaft_mesh_crossings": 0
+			},
+			"pose": {
+				"helmet_m": 0.572727739810944,
+				"tip_m": 0.333734065294266,
+				"butt_m": 0.0250010639429092,
+				"shield_bottom_m": 0.0120001137256622
+			},
+			"incoming_mps": 3.50000023841858,
+			"stop_m": 0.599999904632568
+		},
+		"advance": {
+			"path_m": 5.9999942779541,
+			"speed_mps": 1.99999809265137,
+			"drift_m": 0.0,
+			"knockback_m": 1.20000004768372,
+			"front_count": 6,
+			"target_count": 6,
+			"hits": 12,
+			"cooldown_s": 12.0
+		},
+		"command_headings": {
+			"free_targets": 24,
+			"free_damage": 100,
+			"free_idle_deg": 0.0,
+			"free_idle_drift_m": 0.0,
+			"free_brace_deg": 0.00000512264187750956,
+			"free_brace_drift_m": 0.0,
+			"marching_brace_deg": 0.00000683018917001275,
+			"settled_brace_deg": 0.00000683018917001275,
+			"follow_brace_deg": 0.00000364246607807484,
+			"mount_brace_deg": 0.0,
+			"follow_advance_deg": 0.00000500895613097533,
+			"free_advance": {
+				"centroid_error_m": 0.0,
+				"heading_error_deg": 0.00000250447786193217,
+				"reform_frames": 29,
+				"advance_distance_during_reform_m": 0.0
+			}
+		},
+		"x_memory": {
+			"cycle": [
+				2,
+				3,
+				0
+			],
+			"tap_orders_on_release": true,
+			"hold_issued_no_tap": true,
+			"release_issued_no_order": true,
+			"largest_anchor_error_m": 0.0,
+			"largest_heading_error_deg": 0.0,
+			"preview_frames": 21,
+			"preview_shape": 3,
+			"edge_anchor_error_m": 0.0
+		},
+		"x_placement": {
+			"foot": {
+				"orders_after_release": 0,
+				"active_after_release": true,
+				"preview_travel_m": 14.2395181655884,
+				"orders_after_click": 1,
+				"attack_request": false,
+				"attack_frames": 0,
+				"buffered_frames": 0,
+				"anchor_error_m": 0.0,
+				"heading_error_deg": 0.0,
+				"shape_path": [
+					0,
+					3,
+					2,
+					0,
+					2,
+					3,
+					0,
+					2
+				],
+				"confirmed_shape": 2,
+				"cancels": {
+					"right_click": {
+						"orders": 0,
+						"active": false,
+						"captured": true,
+						"guard_frames": 0,
+						"guard_restored": true
+					},
+					"esc": {
+						"orders": 0,
+						"active": false,
+						"captured": true,
+						"guard_frames": 0,
+						"guard_restored": true
+					},
+					"x": {
+						"orders": 0,
+						"active": false,
+						"captured": true,
+						"guard_frames": 0,
+						"guard_restored": true
+					}
+				}
+			},
+			"mounted": {
+				"orders_after_release": 0,
+				"active_after_release": true,
+				"preview_travel_m": 14.4558029174805,
+				"orders_after_click": 1,
+				"attack_request": false,
+				"attack_frames": 0,
+				"buffered_frames": 0,
+				"anchor_error_m": 0.0,
+				"heading_error_deg": 0.0,
+				"shape_path": [
+					0,
+					3,
+					2,
+					0,
+					2,
+					3,
+					0,
+					2
+				],
+				"confirmed_shape": 2,
+				"cancels": {
+					"right_click": {
+						"orders": 0,
+						"active": false,
+						"captured": true,
+						"guard_frames": 0,
+						"guard_restored": true
+					},
+					"esc": {
+						"orders": 0,
+						"active": false,
+						"captured": true,
+						"guard_frames": 0,
+						"guard_restored": true
+					},
+					"x": {
+						"orders": 0,
+						"active": false,
+						"captured": true,
+						"guard_frames": 0,
+						"guard_restored": true
+					}
+				}
+			},
+			"commands": {
+				"F1": {
+					"executed": true,
+					"orders": 1
+				},
+				"F2": {
+					"executed": true,
+					"orders": 1
+				},
+				"F3": {
+					"executed": true,
+					"orders": 1
+				},
+				"C": {
+					"executed": true,
+					"orders": 0
+				},
+				"V": {
+					"executed": true,
+					"orders": 0
+				},
+				"1": {
+					"executed": true,
+					"orders": 0
+				},
+				"2": {
+					"executed": true,
+					"orders": 0
+				}
+			}
+		},
+		"player_shapes": {
+			"snapshots": 57,
+			"wedge_states": 0,
+			"visible_choices": 3,
+			"sample_fields": [
+				"x_shape",
+				"selection",
+				"shape"
+			],
+			"states": [
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					3,
+					0
+				],
+				[
+					0,
+					2,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					3,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					2,
+					0
+				],
+				[
+					0,
+					3,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					2,
+					0,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					0,
+					2
+				],
+				[
+					2,
+					3,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					0,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					3,
+					2
+				],
+				[
+					2,
+					0,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					3,
+					2,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					0,
+					0,
+					0
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					2,
+					2,
+					2
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					2,
+					3
+				],
+				[
+					3,
+					0,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					2,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					0,
+					3
+				],
+				[
+					3,
+					2,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				],
+				[
+					3,
+					3,
+					3
+				]
+			]
+		},
+		"transition_shaft_crossings": 0,
+		"transition_shaft_samples": 7680,
+		"transition_shaft_pairs": [
+			{
+				"from": "FOLLOW",
+				"to": "RING_OUTER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "FOLLOW",
+				"to": "RING_INNER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "FOLLOW",
+				"to": "BRACE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "FOLLOW",
+				"to": "ADVANCE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_OUTER",
+				"to": "FOLLOW",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_OUTER",
+				"to": "RING_INNER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_OUTER",
+				"to": "BRACE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_OUTER",
+				"to": "ADVANCE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_INNER",
+				"to": "FOLLOW",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_INNER",
+				"to": "RING_OUTER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_INNER",
+				"to": "BRACE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "RING_INNER",
+				"to": "ADVANCE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "BRACE",
+				"to": "FOLLOW",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "BRACE",
+				"to": "RING_OUTER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "BRACE",
+				"to": "RING_INNER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "BRACE",
+				"to": "ADVANCE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "ADVANCE",
+				"to": "FOLLOW",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "ADVANCE",
+				"to": "RING_OUTER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "ADVANCE",
+				"to": "RING_INNER",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			},
+			{
+				"from": "ADVANCE",
+				"to": "BRACE",
+				"phases": 16,
+				"samples": 384,
+				"crossings": 0,
+				"crossing_phases": 0
+			}
+		],
+		"minimum_shaft_height_m": 0.0179995894432068,
+		"carry": {
+			"march_elevation_deg": 45.0000135084453,
+			"march_forward_dot": -0.707106649875641,
+			"idle_elevation_deg": 90.0,
+			"idle_butt_m": 0.023612916469574
+		},
+		"hero_passes_allies": {
+			"foot_follow": {
+				"blocker_moved_m": 0.0,
+				"hero_past_m": 4.87499523162842,
+				"hero_travel_m": 5.47499561309814
+			},
+			"foot_line": {
+				"blocker_moved_m": 0.0,
+				"hero_past_m": 4.87501001358032,
+				"hero_travel_m": 5.47500991821289
+			},
+			"mounted": {
+				"blocker_moved_m": 0.0,
+				"hero_past_m": 5.27720046043396,
+				"hero_travel_m": 6.87720108032227
+			},
+			"foot_enemy": {
+				"blocker_moved_m": 1.28163242340088,
+				"hero_past_m": 0.440631866455078,
+				"hero_travel_m": 1.0406322479248
+			}
+		},
+		"body_spacing_m": {
+			"ally_ally": 0.60099983215332,
+			"ally_enemy": 0.840999841690063,
+			"enemy_enemy": 0.840999841690063
+		}
+	},
+	"checks": [
+		{
+			"check": "24 shield spears in the default 6 × 4 roster, 135 HP and 40 guard",
+			"passed": true
+		},
+		{
+			"check": "一字横阵 with 24 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "F1 single rank centered with 0.75 m spacing at 24",
+			"passed": true
+		},
+		{
+			"check": "锋矢 with 24 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "方阵 with 24 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "F2 center is 2 m ahead at 24",
+			"passed": true
+		},
+		{
+			"check": "圆阵 with 24 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "F3 radial rings have proportional counts and fixed radii at 24",
+			"passed": true
+		},
+		{
+			"check": "一字横阵 with 17 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "F1 single rank centered with 0.75 m spacing at 17",
+			"passed": true
+		},
+		{
+			"check": "锋矢 with 17 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "方阵 with 17 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "F2 center is 2 m ahead at 17",
+			"passed": true
+		},
+		{
+			"check": "圆阵 with 17 living occupies at least 90 percent at the correct heading",
+			"passed": true
+		},
+		{
+			"check": "F3 radial rings have proportional counts and fixed radii at 17",
+			"passed": true
+		},
+		{
+			"check": "D wraps through line, square and ring in placement",
+			"passed": true
+		},
+		{
+			"check": "Quick X uses the last confirmed preview after a ring order",
+			"passed": true
+		},
+		{
+			"check": "24 slots travel in the four rows behind the hero",
+			"passed": true
+		},
+		{
+			"check": "Overhand thrust hits at 1.88 m for 8 HP and weak stagger",
+			"passed": true
+		},
+		{
+			"check": "Overhand thrust rejects targets beyond 35 degrees or 2.10 m",
+			"passed": true
+		},
+		{
+			"check": "Overhand thrust releases at 0.12 s and recovers 0.25 s later",
+			"passed": true
+		},
+		{
+			"check": "Passive guard covers 70 degrees and uses shared 25/s recharge",
+			"passed": true
+		},
+		{
+			"check": "Passive guard takes 100 percent damage and weak stagger from the back",
+			"passed": true
+		},
+		{
+			"check": "Passive guard is down during a thrust",
+			"passed": true
+		},
+		{
+			"check": "Standing line hits its 50 degree target and returns to the slot heading within 1 s",
+			"passed": true
+		},
+		{
+			"check": "Standing line ignores the 70 degree target",
+			"passed": true
+		},
+		{
+			"check": "Standing line strikes at 2 m, tracks without striking at 2.4 m, and cannot strike at 2.8 m",
+			"passed": true
+		},
+		{
+			"check": "Braced line strikes at 35 degrees with its spear and keeps body and shield still",
+			"passed": true
+		},
+		{
+			"check": "Braced line ignores the 50 degree target",
+			"passed": true
+		},
+		{
+			"check": "Braced tip range can hit past the body range",
+			"passed": true
+		},
+		{
+			"check": "All standing soldiers stay within 0.02 m of their settled positions when turning",
+			"passed": true
+		},
+		{
+			"check": "An ally standing between the rear rank and an enemy does not block the spear",
+			"passed": true
+		},
+		{
+			"check": "Standing ring strikes in all four cardinal directions within 2 s",
+			"passed": true
+		},
+		{
+			"check": "Brace deploys after 36 frames in layout 4194332",
+			"passed": true
+		},
+		{
+			"check": "Brace locks translation and hero departure keeps the stance in layout 4194332",
+			"passed": true
+		},
+		{
+			"check": "Standing up is allowed during cooldown and keeps the cooldown from deployment in layout 4194332",
+			"passed": true
+		},
+		{
+			"check": "Rise requires 24 frames in layout 4194332",
+			"passed": true
+		},
+		{
+			"check": "Brace cooldown from the last deployment rejects re-bracing in layout 4194332",
+			"passed": true
+		},
+		{
+			"check": "Brace is available again exactly when the deployment cooldown ends in layout 4194332",
+			"passed": true
+		},
+		{
+			"check": "Brace deploys after 36 frames in layout 4194333",
+			"passed": true
+		},
+		{
+			"check": "Brace locks translation and hero departure keeps the stance in layout 4194333",
+			"passed": true
+		},
+		{
+			"check": "Standing up is allowed during cooldown and keeps the cooldown from deployment in layout 4194333",
+			"passed": true
+		},
+		{
+			"check": "Rise requires 24 frames in layout 4194333",
+			"passed": true
+		},
+		{
+			"check": "Brace cooldown from the last deployment rejects re-bracing in layout 4194333",
+			"passed": true
+		},
+		{
+			"check": "Brace is available again exactly when the deployment cooldown ends in layout 4194333",
+			"passed": true
+		},
+		{
+			"check": "Brace deploys after 36 frames in layout 4194334",
+			"passed": true
+		},
+		{
+			"check": "Brace locks translation and hero departure keeps the stance in layout 4194334",
+			"passed": true
+		},
+		{
+			"check": "Standing up is allowed during cooldown and keeps the cooldown from deployment in layout 4194334",
+			"passed": true
+		},
+		{
+			"check": "Rise requires 24 frames in layout 4194334",
+			"passed": true
+		},
+		{
+			"check": "Brace cooldown from the last deployment rejects re-bracing in layout 4194334",
+			"passed": true
+		},
+		{
+			"check": "Brace is available again exactly when the deployment cooldown ends in layout 4194334",
+			"passed": true
+		},
+		{
+			"check": "Brace deploys after 36 frames in layout 0",
+			"passed": true
+		},
+		{
+			"check": "Brace locks translation and hero departure keeps the stance in layout 0",
+			"passed": true
+		},
+		{
+			"check": "Standing up is allowed during cooldown and keeps the cooldown from deployment in layout 0",
+			"passed": true
+		},
+		{
+			"check": "Rise requires 24 frames in layout 0",
+			"passed": true
+		},
+		{
+			"check": "Brace cooldown from the last deployment rejects re-bracing in layout 0",
+			"passed": true
+		},
+		{
+			"check": "Brace is available again exactly when the deployment cooldown ends in layout 0",
+			"passed": true
+		},
+		{
+			"check": "Brace centers the shield in front in all four layouts, face out and up, angle 35 to 45 degrees, point at ground",
+			"passed": true
+		},
+		{
+			"check": "Standing ring receives full flank damage and ordinary knockback",
+			"passed": true
+		},
+		{
+			"check": "Brace grants 70 percent frontal reduction and blocks stagger and knockback through 70 degrees",
+			"passed": true
+		},
+		{
+			"check": "Brace does not mitigate flank knockback",
+			"passed": true
+		},
+		{
+			"check": "Brace takes knockdown and launch at reduced frontal damage",
+			"passed": true
+		},
+		{
+			"check": "Brace stance plants the shield and keeps the spear point low",
+			"passed": true
+		},
+		{
+			"check": "Brace stops a 3.5 m/s guard with 20 damage and normal stagger",
+			"passed": true
+		},
+		{
+			"check": "A guard within one metre of a brace spear receives an automatic weak thrust",
+			"passed": true
+		},
+		{
+			"check": "Advance waits for the full rise from brace, then starts on that frame",
+			"passed": true
+		},
+		{
+			"check": "Advance translates exactly 6 m at 2 m/s, maintains slots and finishes in its original formation",
+			"passed": true
+		},
+		{
+			"check": "Advance uses a 1.2 m forward knockback and keeps 80 percent of enemies at the front",
+			"passed": true
+		},
+		{
+			"check": "Advance hits any one enemy at most once per 1.50 s for 10 damage each",
+			"passed": true
+		},
+		{
+			"check": "Advance starts its 12 second cooldown and rejects reuse",
+			"passed": true
+		},
+		{
+			"check": "2 stops an active advance immediately and holds its formation",
+			"passed": true
+		},
+		{
+			"check": "An order waits until standing at frame 24, key 67",
+			"passed": true
+		},
+		{
+			"check": "An order waits until standing at frame 24, key 4194332",
+			"passed": true
+		},
+		{
+			"check": "An order waits until standing at frame 24, key 4194333",
+			"passed": true
+		},
+		{
+			"check": "An order waits until standing at frame 24, key 4194334",
+			"passed": true
+		},
+		{
+			"check": "An order waits until standing at frame 24, key 88",
+			"passed": true
+		},
+		{
+			"check": "An order waits until standing at frame 24, key 86",
+			"passed": true
+		},
+		{
+			"check": "Mounted hero can order the regiment",
+			"passed": true
+		},
+		{
+			"check": "Free Attack releases 24 slots and selects the nearest enemy inside 12 m",
+			"passed": true
+		},
+		{
+			"check": "Free Attack chases and delivers a normal spear thrust",
+			"passed": true
+		},
+		{
+			"check": "Free Attack with no targets holds rather than following",
+			"passed": true
+		},
+		{
+			"check": "Brace from Free Attack preserves each individual facing",
+			"passed": true
+		},
+		{
+			"check": "C exits Free Attack after raising the brace",
+			"passed": true
+		},
+		{
+			"check": "Brace uses radial slot heading from marching",
+			"passed": true
+		},
+		{
+			"check": "Brace uses radial slot heading from settled",
+			"passed": true
+		},
+		{
+			"check": "Brace from Follow uses body heading with east-facing camera: follow",
+			"passed": true
+		},
+		{
+			"check": "Brace from Follow uses body heading with east-facing camera: mount",
+			"passed": true
+		},
+		{
+			"check": "Advance from Follow uses body heading",
+			"passed": true
+		},
+		{
+			"check": "Advance from Free Attack forms the remembered shape at the centroid before moving",
+			"passed": true
+		},
+		{
+			"check": "X taps order on release and double taps cycle line, square, ring and back to line",
+			"passed": true
+		},
+		{
+			"check": "F2 remembers Square for the next tap of X and exits Free Attack",
+			"passed": true
+		},
+		{
+			"check": "Holding X opens preview at frame 21 without a tap order first, and remembers its confirmed shape",
+			"passed": true
+		},
+		{
+			"check": "Double X keeps the same in-bounds anchor when cycling Ring to Line at the field edge",
+			"passed": true
+		},
+		{
+			"check": "X release keeps placement open without sending an order: foot",
+			"passed": true
+		},
+		{
+			"check": "Placement A and D both wrap among the three player shapes: foot",
+			"passed": true
+		},
+		{
+			"check": "Camera input moves the released preview and D picks its shape: foot",
+			"passed": true
+		},
+		{
+			"check": "Placement left click sends one order and cannot attack or buffer an attack: foot",
+			"passed": true
+		},
+		{
+			"check": "X placement cancels without order, loss of capture, or guard: foot right_click",
+			"passed": true
+		},
+		{
+			"check": "X placement cancels without order, loss of capture, or guard: foot esc",
+			"passed": true
+		},
+		{
+			"check": "X placement cancels without order, loss of capture, or guard: foot x",
+			"passed": true
+		},
+		{
+			"check": "X release keeps placement open without sending an order: mounted",
+			"passed": true
+		},
+		{
+			"check": "Placement A and D both wrap among the three player shapes: mounted",
+			"passed": true
+		},
+		{
+			"check": "Camera input moves the released preview and D picks its shape: mounted",
+			"passed": true
+		},
+		{
+			"check": "Placement left click sends one order and cannot attack or buffer an attack: mounted",
+			"passed": true
+		},
+		{
+			"check": "X placement cancels without order, loss of capture, or guard: mounted right_click",
+			"passed": true
+		},
+		{
+			"check": "X placement cancels without order, loss of capture, or guard: mounted esc",
+			"passed": true
+		},
+		{
+			"check": "X placement cancels without order, loss of capture, or guard: mounted x",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: F1",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: F2",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: F3",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: C",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: V",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: 1",
+			"passed": true
+		},
+		{
+			"check": "Regiment command cancels placement and executes: 2",
+			"passed": true
+		},
+		{
+			"check": "Mixed F1-F3, double taps, A/D and placements never expose Wedge in x_shape, selection or shape",
+			"passed": true
+		},
+		{
+			"check": "Placement HUD only shows the three player shapes",
+			"passed": true
+		},
+		{
+			"check": "All spear stances keep each end of the shaft above ground through blends",
+			"passed": true
+		},
+		{
+			"check": "Spear shaft stays outside the torso and helmet through stance transitions",
+			"passed": true
+		},
+		{
+			"check": "Spear shaft clears the ground, torso and helmet in eight control reactions",
+			"passed": true
+		},
+		{
+			"check": "Marching carries the spear about 45 degrees rearward; idle holds it upright near the ground",
+			"passed": true
+		},
+		{
+			"check": "Hero passes through its own shield spear without pushing it (foot_follow)",
+			"passed": true
+		},
+		{
+			"check": "Hero passes through its own shield spear without pushing it (foot_line)",
+			"passed": true
+		},
+		{
+			"check": "Hero passes through its own shield spear without pushing it (mounted)",
+			"passed": true
+		},
+		{
+			"check": "Enemies still collide with the hero",
+			"passed": true
+		},
+		{
+			"check": "Allies keep 0.60 m apart from each other",
+			"passed": true
+		},
+		{
+			"check": "Ally-enemy and enemy-enemy spacing stays 0.84 m",
+			"passed": true
+		}
+	]
+}

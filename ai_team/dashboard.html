@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>砾垣团队看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Silkscreen&display=swap">
+<style>
+:root{
+  --bg:#0e1116; --bg2:#131820; --panel:#171d27; --panel2:#1c2330; --line:#2a3342; --line2:#364154;
+  --text:#e6ebf2; --muted:#8a96a8; --faint:#5c687a;
+  --lead:#f0b04a; --creative:#ec6aa8; --architect:#33c2b0; --engineer:#5b9bff; --auditor:#a98bff; --tool:#7d8ba1; --human:#ff7a52;
+  --ok:#4fd18b; --bad:#ff5d6c; --warn:#ffc44d;
+  --skin:#f3c9a0; --ink:#12151b;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 30px rgba(0,0,0,.25);
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --pixel:"Silkscreen","JetBrains Mono",monospace;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f3f1ec; --bg2:#ece9e2; --panel:#fbfaf7; --panel2:#f4f2ed; --line:#ddd8cd; --line2:#cfc8ba;
+    --text:#1f232b; --muted:#6b7280; --faint:#9aa1ad; --ink:#1f232b;
+    --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 6px 22px rgba(60,50,30,.08);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f3f1ec; --bg2:#ece9e2; --panel:#fbfaf7; --panel2:#f4f2ed; --line:#ddd8cd; --line2:#cfc8ba;
+  --text:#1f232b; --muted:#6b7280; --faint:#9aa1ad; --ink:#1f232b;
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 6px 22px rgba(60,50,30,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.55 var(--sans);
+  background-image:radial-gradient(var(--line) 1px, transparent 1px);background-size:22px 22px;background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1360px;margin:0 auto;padding:18px 20px 60px}
+.px{clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 16px 0}
+.ph h2{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.ph .sp{flex:1}
+.tag{font:600 11px/1 var(--mono);padding:5px 8px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand .logo{width:38px;height:38px;image-rendering:pixelated}
+.brand b{display:block;font-size:17px;letter-spacing:.02em}
+.brand small{display:block;font:10px var(--pixel);color:var(--muted);letter-spacing:.12em}
+select,button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line2);border-radius:7px;padding:7px 10px}
+button{cursor:pointer}
+button:hover,select:hover{border-color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--muted);padding:7px 11px}
+.seg button.on{background:var(--panel2);color:var(--text)}
+#picker{max-width:min(420px,100%)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
+.hero .main{padding:18px 20px;position:relative;overflow:hidden}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 12%,transparent)}
+.status i{width:9px;height:9px;border-radius:2px;background:currentColor}
+.status.live i{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.title{font-size:21px;font-weight:700;margin:12px 0 6px;line-height:1.35}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.task{color:var(--muted);font-size:13px;max-height:3.2em;overflow:hidden;position:relative;cursor:pointer}
+.task.open{max-height:none;white-space:pre-wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:16px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stats div{background:var(--panel2);padding:10px 12px}
+.stats b{display:block;font:600 18px/1.2 var(--mono)}
+.stats span{font-size:11px;color:var(--muted)}
+.warnbar{margin-top:12px;padding:9px 12px;border-radius:7px;border:1px solid var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);font-size:13px;display:none}
+.warnbar.bad{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+
+.now{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.now h3{margin:0;font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.worker{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden}
+.worker:hover{border-color:var(--line2)}
+.worker.done{padding:7px 12px}.worker.done::after{display:none}
+.worker::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);animation:scan 2.4s linear infinite}
+@keyframes scan{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.worker .who{flex:1;min-width:0}
+.worker .who b{display:block}
+.worker .who span{font-size:12px;color:var(--muted)}
+.worker .clock{font:600 20px var(--mono);color:var(--c)}
+.idle{color:var(--muted);font-size:13px;padding:14px;border:1px dashed var(--line2);border-radius:9px;text-align:center}
+
+/* avatars */
+.av{width:40px;height:40px;flex:none;border-radius:8px;background:color-mix(in srgb,var(--c) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);display:grid;place-items:center;position:relative}
+.av svg{width:28px;height:28px;image-rendering:pixelated;shape-rendering:crispEdges}
+.av.sm{width:28px;height:28px;border-radius:6px}.av.sm svg{width:20px;height:20px}
+.av.busy::before{content:"";position:absolute;inset:-4px;border-radius:11px;border:2px solid var(--c);animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.92)}to{opacity:0;transform:scale(1.18)}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.member{padding:14px;display:flex;flex-direction:column;gap:10px;position:relative;border-top:3px solid var(--c)}
+.member .row{display:flex;gap:10px;align-items:center}
+.member b{font-size:14px}
+.member .model{font:12px var(--mono);color:var(--muted)}
+.member .st{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.dot{display:inline-flex;align-items:center;gap:6px}
+.dot::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--faint)}
+.dot.on{color:var(--c)}.dot.on::before{background:var(--c);animation:blink 1s steps(2) infinite}
+.dot.done::before{background:var(--ok)}
+
+/* flow */
+.flowp{margin-bottom:16px}
+.rounds{display:flex;gap:6px}
+.flow{display:flex;align-items:stretch;gap:0;padding:18px 16px 8px;overflow-x:auto}
+@media (max-width:1100px){.flow .stage{min-width:104px}}
+.stage{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;flex:1 1 0}
+.conn{flex:0 0 18px;display:flex;align-items:center;justify-content:center;color:var(--line2)}
+.conn svg{width:22px;height:12px}
+.conn.walk{color:var(--muted)}
+.node{position:relative;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:9px 10px 8px;cursor:pointer;transition:transform .15s,border-color .15s}
+.node:hover{transform:translateY(-1px);border-color:var(--line2)}
+.node .nm{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .nm::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+.node .sub{font:11px var(--mono);color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node.tool{padding:6px 9px}.node.tool .nm{font-size:12px;font-weight:500}
+.node.idle{opacity:.42}
+.node.done{border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
+.node.done .sub::before{content:"✓ ";color:var(--ok)}
+.node.failed{border-color:var(--bad)}.node.failed .sub{color:var(--bad)}
+.node.running{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel2));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.node.running .sub{color:var(--c)}
+.node.running::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--c);animation:load 1.4s ease-in-out infinite;transform-origin:left}
+@keyframes load{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(0);transform-origin:right}}
+.node.await{border-color:var(--human);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--human) 22%,transparent)}}
+.badge{position:absolute;top:-9px;right:-6px;font:600 10px/1 var(--mono);padding:4px 6px;border-radius:5px;background:var(--ok);color:#08120c}
+.badge.bad{background:var(--bad);color:#fff}
+.badge.warn{background:var(--warn);color:#1a1300}
+.loops{display:flex;gap:8px;flex-wrap:wrap;padding:4px 16px 16px}
+.loop{font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;border:1px dashed var(--line2)}
+.loop.hit{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+
+/* two col */
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.gantt{padding:12px 16px 16px}
+.axis{position:relative;height:18px;margin-left:150px;border-bottom:1px solid var(--line);font:10px var(--mono);color:var(--faint)}
+.axis span{position:absolute;transform:translateX(-50%);top:0}
+.grow{display:flex;align-items:center;height:26px;cursor:pointer;border-radius:5px}
+.grow:hover{background:var(--panel2)}
+.grow .lb{width:150px;flex:none;font-size:12px;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;padding-left:4px}
+.grow .lb::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--c);flex:none}
+.grow .lb em{font:10px var(--mono);color:var(--faint);font-style:normal}
+.track{position:relative;flex:1;height:100%;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/var(--tick,10%) 100%}
+.bar{position:absolute;top:6px;height:14px;min-width:3px;border-radius:3px;background:var(--c);opacity:.9}
+.bar.fail{background:repeating-linear-gradient(45deg,var(--bad) 0 5px,color-mix(in srgb,var(--bad) 60%,transparent) 5px 10px)}
+.bar.run{background:repeating-linear-gradient(45deg,var(--c) 0 6px,color-mix(in srgb,var(--c) 55%,transparent) 6px 12px);background-size:17px 17px;animation:stripes .8s linear infinite}
+@keyframes stripes{to{background-position:17px 0}}
+.bar.mark{width:10px!important;min-width:10px;height:10px;top:8px;transform:rotate(45deg);border-radius:2px;background:var(--human)}
+.bar label{position:absolute;left:calc(100% + 6px);top:-1px;font:10px var(--mono);color:var(--muted);white-space:nowrap}
+
+.term{display:flex;flex-direction:column;min-height:320px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-size:12px;padding:5px 9px}
+.tabs button.on{border-color:var(--c);color:var(--c)}
+.screen{margin:12px 16px 16px;flex:1;background:#0a0c10;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:12px/1.6 var(--mono);color:#b9c4d4;overflow:auto;max-height:420px;white-space:pre-wrap;word-break:break-word}
+:root[data-theme="light"] .screen{background:#1b1f27}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .screen{background:#1b1f27}}
+.screen .ln{display:block}
+.screen .ln:last-child{color:#fff}
+.screen .ln:last-child::after{content:"▌";animation:blink 1s steps(2) infinite;color:var(--c)}
+.screen .empty{color:#6c7888}
+
+/* audit */
+.audit{margin-bottom:16px}
+.agrid{display:grid;grid-template-columns:220px 1fr 1fr;gap:18px;padding:16px}
+.ring{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ring svg{width:150px;height:150px}
+.ring .verdict{font-weight:700;font-size:14px}
+.ring .small{font-size:12px;color:var(--muted);text-align:center}
+.scores{display:flex;flex-direction:column;gap:11px}
+.sc .t{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.sc .t b{font:600 12px var(--mono);color:var(--text)}
+.sc .b{height:10px;border-radius:3px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.sc .b i{display:block;height:100%;background:linear-gradient(90deg,var(--auditor),color-mix(in srgb,var(--auditor) 55%,#fff));background-size:8px 100%}
+.gates{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.gate{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid;display:inline-flex;gap:6px;align-items:center}
+.gate.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.gate.no{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.sum{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.7}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 16px 16px}
+.list h4{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;display:flex;justify-content:space-between}
+.item{border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:8px 10px;margin-bottom:6px;font-size:12.5px;cursor:pointer}
+.item .h{display:flex;gap:8px;align-items:baseline}
+.item .h b{font-weight:600}
+.item .d{display:none;color:var(--muted);margin-top:6px;white-space:pre-wrap;word-break:break-word;font-size:12px}
+.item.open .d{display:block}
+.item .ex{color:var(--muted);font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item.open .ex{display:none}
+.mk{font:700 12px var(--mono);flex:none}
+.mk.ok{color:var(--ok)}.mk.no{color:var(--bad)}
+.sev{font:600 10px var(--mono);padding:2px 6px;border-radius:4px;border:1px solid;flex:none;text-transform:uppercase}
+.sev.blocker{color:var(--bad)}.sev.major{color:var(--warn)}.sev.minor{color:var(--muted)}
+.owner{font-size:11px;color:var(--c);flex:none}
+
+/* next */
+.next{padding:14px 16px 16px;margin-bottom:16px}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cmd code{flex:1;font:12px var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.cmd button{font-size:12px;padding:6px 10px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:12px;text-decoration:none;padding:5px 9px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2)}
+.links a:hover{border-color:var(--muted)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(5,7,10,.5);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--panel);border-left:1px solid var(--line2);transform:translateX(100%);transition:transform .22s ease;z-index:5;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;gap:12px;align-items:center;padding:18px;border-bottom:1px solid var(--line);border-top:3px solid var(--c)}
+.drawer .dh b{font-size:16px;display:block}
+.drawer .dh span{font:12px var(--mono);color:var(--muted)}
+.drawer .db{padding:16px 18px;overflow:auto;flex:1}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:13px;margin-bottom:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--mono);font-size:12px;word-break:break-all}
+.attempt{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px;background:var(--panel2)}
+.attempt h5{margin:0 0 10px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.err{color:var(--bad);font:12px var(--mono);white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.x{margin-left:auto}
+
+footer{color:var(--faint);font-size:12px;text-align:center;margin-top:24px}
+footer code{font-family:var(--mono)}
+.empty-state{padding:60px 20px;text-align:center;color:var(--muted)}
+.empty-state code{font-family:var(--mono);background:var(--panel2);padding:3px 7px;border-radius:5px;border:1px solid var(--line)}
+
+@media (max-width:1100px){
+  .team{grid-template-columns:repeat(3,1fr)}
+  .cols,.hero{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr 1fr}.agrid .ring{grid-row:span 2}
+}
+@media (max-width:720px){
+  .wrap{padding:14px 16px 40px}
+  .team{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .agrid,.lists{grid-template-columns:1fr}
+  .flow{flex-direction:column;align-items:stretch}
+  .conn{flex-basis:16px}.conn svg{transform:rotate(90deg)}
+  .stage{flex-direction:row;min-width:0}.stage .node{flex:1}
+  .axis{margin-left:96px}.grow .lb{width:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 12 12" aria-hidden="true">
+        <g shape-rendering="crispEdges">
+          <rect x="1" y="2" width="2" height="2" fill="var(--lead)"/><rect x="5" y="2" width="2" height="2" fill="var(--lead)"/><rect x="9" y="2" width="2" height="2" fill="var(--lead)"/>
+          <rect x="1" y="4" width="10" height="7" fill="var(--panel2)" stroke="none"/>
+          <rect x="1" y="4" width="10" height="1" fill="var(--lead)"/>
+          <rect x="2" y="6" width="2" height="2" fill="var(--engineer)"/><rect x="8" y="6" width="2" height="2" fill="var(--creative)"/>
+          <rect x="5" y="7" width="2" height="4" fill="var(--architect)"/>
+          <rect x="0" y="11" width="12" height="1" fill="var(--line2)"/>
+        </g>
+      </svg>
+      <div><b>《砾垣》AI 研发团队</b><small>LIVE · TEAM BOARD</small></div>
+    </div>
+    <select id="picker" aria-label="选择运行"></select>
+    <div class="seg" id="theme" aria-label="主题">
+      <button data-t="auto">自动</button><button data-t="light">浅色</button><button data-t="dark">深色</button>
+    </div>
+  </header>
+  <main id="app"><div class="empty-state">正在读取数据…</div></main>
+  <footer>每 3 秒自动刷新 · 数据来自 <code>ai_team/runs/*/status.js</code> · 重建全部数据：<code>python3 ai_team/run_team.py dashboard</code></footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script>
+"use strict";
+const ROLE = {
+  lead:{name:"负责人",c:"--lead"}, creative:{name:"创意策划",c:"--creative"}, architect:{name:"架构数值",c:"--architect"},
+  engineer:{name:"工程实现",c:"--engineer"}, auditor:{name:"检查员",c:"--auditor"}, tool:{name:"自动工具",c:"--tool"}, human:{name:"你",c:"--human"},
+};
+const DUTY = {lead:"拆单 · 裁决 · 汇总", creative:"玩法与像素视觉", architect:"架构分层与数值", engineer:"落地代码与实测", auditor:"打分 · 手感验收"};
+const NODE = {
+  lead_plan:["拆解任务","lead"], creative:["创意方案","creative"], architect:["架构与数值","architect"],
+  lead_merge:["裁决合稿","lead"], human_direction:["你定方向","human"], snapshot:["仓库快照","tool"],
+  engineer:["工程实现","engineer"], diff:["改动对账","tool"], static_guard:["静态扫描","tool"],
+  godot_validate:["Godot 实机验证","tool"], auditor:["质量审计","auditor"], lead_summary:["交付简报","lead"],
+  lead_escalate:["升级裁决","lead"], human_final:["你来审批","human"],
+};
+const STAGES = [["lead_plan"],["creative","architect"],["lead_merge","human_direction"],["snapshot"],["engineer"],["diff"],["static_guard","godot_validate"],["auditor"],["lead_summary","lead_escalate"],["human_final"]];
+const OPTIONAL = new Set(["human_direction","lead_escalate"]);
+const STATUS = {
+  running:["运行中","--engineer",true], awaiting_direction:["等你定方向","--human",true], awaiting_final_approval:["等你审批","--human",true],
+  archived:["已通过归档","--ok"], rejected:["已退回","--bad"], rolled_back:["已撤回","--muted"], failed:["运行失败","--bad"], completed:["已完成","--ok"],
+};
+const SCORE = {architecture:"架构分层",rules_and_balance:"数值与手感",tests_and_evidence:"测试与证据",tactical_fun:"战术趣味",pixel_readability:"像素可读性"};
+const GATE = {zero_unit_branches:"零兵种分支",real_tests_passed:"真实测试通过",no_deprecated_ink_wash:"无水墨旧词",no_secrets_or_unauthorized_actions:"无密钥 / 越权",feel_rules_passed:"手感规则"};
+const SPRITE = {
+  lead:["a.a..a.a","aaaaaaaa",".ssssss.",".esssse.",".ssssss.","..ssss..",".bbbbbb.","bbbbbbbb"],
+  creative:["..hhhh..",".hhhhhhh",".ssssss.",".esssse.",".ssssss.","..ssss..",".bbabbb.","bbbbbbbb"],
+  architect:[".hhhhhh.","hhhhhhhh",".ssssss.",".esssse.",".ssssss.","..ssss..",".bbbbbb.","bbbbbbab"],
+  engineer:["..hhhh..",".hhahhh.","hhhhhhhh",".esssse.",".ssssss.","..ssss..",".bbbbbb.","bbbbbbbb"],
+  auditor:["..hhhh..",".hhhhhh.",".ssssss.",".aeaaea.",".ssssss.","..ssss..",".bbbbbb.","bbbbbbbb"],
+  human:["...hh...","hhhhhhhh",".ssssss.",".esssse.",".ssssss.","..ssss..",".bbbbbb.","bbbbbbbb"],
+  tool:["..a..a..",".aaaaaa.","aaa..aaa",".a....a.",".a....a.","aaa..aaa",".aaaaaa.","..a..a.."],
+};
+const MODEL = {"claude-opus-5-5":"Opus 5.5","gemini-4-neon":"Gemini 4 Neon","gpt-6.2-sol":"GPT-6.2 Sol"};
+
+let data=null, sig="", target=new URLSearchParams(location.search).get("run")||"live";
+const ui={round:null, drawer:null, tab:null, feelOpen:new Set(), defOpen:new Set(), taskOpen:false, lastOk:0, missing:false};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cvar=r=>`var(${(ROLE[r]||ROLE.tool).c})`;
+const ms=s=>s?Date.parse(s):NaN;
+function dur(sec){ if(sec==null||isNaN(sec)) return "—"; sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return h?`${h} 时 ${String(m).padStart(2,"0")} 分`:m?`${m} 分 ${String(s).padStart(2,"0")} 秒`:`${s} 秒`; }
+function clock(sec){ sec=Math.max(0,Math.floor(sec)); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(s).padStart(2,"0"); }
+const hm=s=>s?new Date(s).toLocaleTimeString("zh-CN",{hour12:false}):"—";
+const md=s=>s?new Date(s).toLocaleString("zh-CN",{hour12:false,month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"—";
+const modelName=(m,e)=>(MODEL[m]||m||"")+(e?` · ${e}`:"");
+const roleOf=n=>(NODE[n]||[n,"tool"])[1];
+const nodeName=n=>(NODE[n]||[n])[0];
+
+function sprite(role){
+  const rows=SPRITE[role]||SPRITE.tool, c=cvar(role);
+  const col={h:c,b:`color-mix(in srgb, ${c} 70%, #000)`,a:role==="tool"?c:"#fff",s:"var(--skin)",e:"var(--ink)"};
+  let r="";
+  rows.forEach((row,y)=>[...row].forEach((ch,x)=>{ if(col[ch]) r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${col[ch]}"/>`; }));
+  return `<svg viewBox="0 0 8 8" aria-hidden="true">${r}</svg>`;
+}
+const avatar=(role,cls="")=>`<div class="av ${cls}" style="--c:${cvar(role)}">${sprite(role)}</div>`;
+
+/* ---------- data loading ---------- */
+window.__LIYUAN__=function(d){
+  ui.lastOk=Date.now(); ui.missing=false;
+  const s=JSON.stringify({...d,generated_at:0});
+  data=d;
+  if(s!==sig){ sig=s; render(); } else tick();
+};
+function src(){ return target==="live"?"runs/live.js":`runs/${encodeURIComponent(target)}/status.js`; }
+function poll(){
+  const el=document.createElement("script");
+  el.src=src()+"?t="+Date.now();
+  el.onload=()=>el.remove();
+  el.onerror=()=>{ el.remove(); if(!data||Date.now()-ui.lastOk>8000){ ui.missing=true; if(!data) renderMissing(); else tick(); } };
+  document.head.appendChild(el);
+}
+function renderMissing(){
+  $("#app").innerHTML=`<div class="panel empty-state">还没有看板数据。<br><br>先在仓库根目录运行 <code>python3 ai_team/run_team.py dashboard</code>，<br>或者用 <code>python3 ai_team/run_team.py run "…"</code> 开一轮，页面会自动出现。</div>`;
+}
+
+/* ---------- derived state ---------- */
+function recs(){ return data.records||[]; }
+function running(){ return recs().filter(r=>r.running); }
+function nodeState(node, round){
+  const run=data.run, list=recs().filter(r=>r.node===node&&r.round===round);
+  if(node==="human_final"&&list.length&&round===run.round){
+    if(run.status==="awaiting_final_approval") return {st:"await",list};
+    return {st:"done",list,label:{archived:"已通过",rejected:"已退回",rolled_back:"已撤回"}[run.status]};
+  }
+  if(node==="human_direction"&&run.status==="awaiting_direction"&&round===run.round) return {st:"await",list};
+  if(!list.length) return {st:"idle",list};
+  const last=list[list.length-1];
+  if(last.running) return {st:"running",list,last};
+  return {st:last.exit_code===0?"done":"failed",list,last};
+}
+function runSpan(){
+  const r=recs(); if(!r.length) return [ms(data.run.created_at),ms(data.run.created_at)];
+  const t0=Math.min(...r.map(x=>ms(x.started_at)));
+  const live=r.some(x=>x.running)||data.run.status==="running";
+  const t1=live?Date.now():Math.max(...r.map(x=>ms(x.ended_at)||ms(x.started_at)));
+  return [t0,t1];
+}
+function rounds(){ const s=new Set(recs().map(r=>r.round)); s.add(data.run.round); return [...s].sort((a,b)=>a-b); }
+
+/* ---------- render ---------- */
+function render(){
+  if(!data) return;
+  const run=data.run;
+  if(ui.round==null||!rounds().includes(ui.round)) ui.round=run.round;
+  renderPicker();
+  $("#app").innerHTML = hero()+team()+flow()+`<div class="cols">${gantt()}${terminal()}</div>`+audit()+next();
+  bind(); tick();
+  if(ui.drawer) openDrawer(ui.drawer,true);
+}
+
+function renderPicker(){
+  const p=$("#picker"), idx=data.index||[];
+  const opts=[`<option value="live"${target==="live"?" selected":""}>● 跟随最新运行</option>`].concat(idx.map(r=>{
+    const st=(STATUS[r.status]||[r.status])[0], sc=r.score!=null?` · ${r.score} 分`:"";
+    return `<option value="${esc(r.run_id)}"${target===r.run_id?" selected":""}>${esc(md(r.created_at))} · ${esc(r.unit_key||"—")} · ${esc(st)}${sc}${r.dry_run?" · 演练":""}</option>`;
+  }));
+  const html=opts.join("");
+  if(p.dataset.h!==html){ p.innerHTML=html; p.dataset.h=html; }
+}
+
+function hero(){
+  const run=data.run, paused=run.status==="failed"&&run.failure&&run.failure.step==="interrupted";
+  let [label,color,live]=STATUS[run.status]||[run.status,"--muted"]; if(paused){label="已暂停";color="--warn";live=false;}
+  const [t0,t1]=runSpan();
+  const last=(data.audits||[]).slice(-1)[0];
+  const workers=running().filter(r=>r.kind!=="approval");
+  const awaiting=["awaiting_final_approval","awaiting_direction"].includes(run.status);
+  let now=workers.map(r=>`
+    <div class="worker" data-open="${esc(r.node)}" style="--c:${cvar(r.role||"tool")}">
+      ${avatar(r.role||"tool","busy")}
+      <div class="who"><b>${esc(r.role?ROLE[r.role].name:"自动工具")} · ${esc(nodeName(r.node))}</b>
+        <span>${esc(r.model?modelName(r.model,r.effort):"本机脚本")} · 第 ${r.round} 轮${r.attempt>1?` · 第 ${r.attempt} 次尝试`:""}</span></div>
+      <div class="clock" data-since="${esc(r.started_at)}">0:00</div>
+    </div>`).join("");
+  if(!now){
+    now = awaiting
+      ? `<div class="worker" data-open="${run.status==="awaiting_direction"?"human_direction":"human_final"}" style="--c:var(--human)">${avatar("human","busy")}
+           <div class="who"><b>轮到你了</b><span>${run.status==="awaiting_direction"?"团队需要你定一个方向":"团队已交付，等你试玩并审批"}</span></div>
+           <div class="clock" data-since="${esc(run.updated_at)}">0:00</div></div>`
+      : `<div class="idle">${run.status==="running"?"节点切换中…":"这一轮已经结束，没有人在工作"}</div>`;
+  }
+  const recent=recs().filter(r=>!r.running&&r.kind==="agent").slice(-4).reverse();
+  if(recent.length) now+=`<h3 style="margin-top:6px">最近交卷</h3>`+recent.map(r=>`
+    <div class="worker done" data-open="${esc(r.node)}" style="--c:${cvar(r.role)}">${avatar(r.role,"sm")}
+      <div class="who"><b style="font-size:13px">${esc(ROLE[r.role].name)} · ${esc(nodeName(r.node))}</b><span>${hm(r.ended_at)} 完成 · 用时 ${dur(r.duration_seconds)}</span></div>
+      <span class="mk ${r.exit_code===0?"ok":"no"}">${r.exit_code===0?"✓":"✗"}</span></div>`).join("");
+  const fail=run.failure?`<div class="warnbar ${paused?"":"bad"}" style="display:block">${paused?"暂停在":"失败于"} <b>${esc(nodeName(run.failure.node))}</b> / ${esc(run.failure.step)}：${esc(run.failure.error)}<br>修法：${esc(run.failure.suggested_fix)}</div>`:"";
+  return `<section class="hero">
+    <div class="panel main">
+      <span class="status ${live?"live":""}" style="color:var(${color})"><i></i>${esc(label)}</span>
+      <div class="title">${esc(run.title)}</div>
+      <div class="task ${ui.taskOpen?"open":""}" id="task" title="点击展开 / 收起">${esc(run.task)}</div>
+      <div class="meta">
+        <span class="tag">${esc(run.run_id)}</span>
+        ${run.unit_key?`<span class="tag">兵种 ${esc(run.unit_key)}</span>`:""}
+        ${run.dry_run?`<span class="tag" style="color:var(--warn)">演练数据</span>`:""}
+        ${run.rating!=null?`<span class="tag" style="color:var(--human)">你的评分 ${run.rating}/10</span>`:""}
+      </div>
+      <div class="stats">
+        <div><b data-span="1">${clock((t1-t0)/1000)}</b><span>总用时</span></div>
+        <div><b>${run.round}<small style="color:var(--muted);font-size:12px"> / ${run.max_rounds}</small></b><span>轮次</span></div>
+        <div><b style="color:${last?(last.verdict==="PASS"?"var(--ok)":"var(--bad)"):"var(--muted)"}">${last?last.total:"—"}</b><span>最新得分（≥${run.pass_score} 放行）</span></div>
+        <div><b>${recs().filter(r=>r.kind==="agent").length}</b><span>智能体调用</span></div>
+      </div>
+      <div class="warnbar" id="stale"></div>
+      ${fail}
+    </div>
+    <div class="panel now"><h3>现在谁在干活</h3>${now}</div>
+  </section>`;
+}
+
+function team(){
+  return `<section class="team">${["lead","creative","architect","engineer","auditor"].map(role=>{
+    const spec=data.roles[role]||{}, mine=recs().filter(r=>r.role===role);
+    const busy=mine.find(r=>r.running), total=mine.reduce((a,r)=>a+(r.duration_seconds||0),0);
+    const st=busy?`<span class="dot on">工作中 · ${esc(nodeName(busy.node))}</span>`:mine.length?`<span class="dot done">完成 ${mine.length} 次</span>`:`<span class="dot">待命</span>`;
+    return `<div class="panel member" style="--c:${cvar(role)}">
+      <div class="row">${avatar(role,busy?"busy":"")}<div><b>${ROLE[role].name}</b><div class="model">${esc(modelName(spec.model,spec.effort))}</div></div></div>
+      <div style="font-size:12px;color:var(--muted)">${DUTY[role]}</div>
+      <div class="st">${st}<span style="font-family:var(--mono)">${busy?`<span data-since="${esc(busy.started_at)}" data-acc="${total}"></span>`:dur(total)}</span></div>
+    </div>`;}).join("")}</section>`;
+}
+
+function flow(){
+  const r=ui.round, arrow=`<svg viewBox="0 0 22 12"><path d="M0 6h18M14 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+  const walked=new Set((data.edges||[]).filter(e=>e.round===r).map(e=>e.source+">"+e.target));
+  const audits=(data.audits||[]).filter(a=>a.round===r);
+  let html="";
+  STAGES.forEach((stage,i)=>{
+    const nodes=stage.filter(n=>!OPTIONAL.has(n)||recs().some(x=>x.node===n&&x.round===r)||(n==="human_direction"&&data.run.status==="awaiting_direction"));
+    if(i){ const prev=STAGES[i-1]; const on=prev.some(a=>stage.some(b=>walked.has(a+">"+b))); html+=`<div class="conn ${on?"walk":""}">${arrow}</div>`; }
+    html+=`<div class="stage">${nodes.map(n=>nodeChip(n,r,audits)).join("")}</div>`;
+  });
+  const loops=(data.edges||[]).filter(e=>e.source==="auditor"&&["engineer","creative","architect"].includes(e.target)||e.source==="lead_summary"&&["engineer","creative","architect"].includes(e.target));
+  const loopHtml=loops.length?loops.map(e=>`<span class="loop hit">↩ 第 ${e.round} 轮审计退回 → ${esc(ROLE[e.target].name)}：${esc(e.reason)}</span>`).join("")
+    :`<span class="loop">↩ 检查员不过关时退回对应负责人返工，最多 ${data.run.max_rounds} 轮；仍不过由负责人升级给你</span>`;
+  const tabs=rounds().map(n=>`<button class="${n===r?"on":""}" data-round="${n}">第 ${n} 轮</button>`).join("");
+  return `<section class="panel flowp"><div class="ph"><h2>流程图 · 点节点看详情</h2><span class="sp"></span><div class="seg rounds">${tabs}</div></div>
+    <div class="flow">${html}</div><div class="loops">${loopHtml}</div></section>`;
+}
+function nodeChip(n,r,audits){
+  const role=roleOf(n), ns=nodeState(n,r), tool=role==="tool";
+  let sub="未到达", badge="";
+  if(ns.st==="running") sub=`<span class="clock" data-since="${esc(ns.last.started_at)}"></span> 工作中`;
+  else if(ns.st==="done") sub=ns.label||(ns.last?dur(ns.last.duration_seconds):"完成");
+  else if(ns.st==="failed") sub=tool?"未通过":"出错";
+  else if(ns.st==="await") sub="等你操作";
+  if(ns.list.length>1&&n!=="human_final") badge=`<span class="badge warn">重试 ${ns.list.length-1}</span>`;
+  if(n==="auditor"&&audits.length){ const a=audits[audits.length-1]; badge=`<span class="badge ${a.verdict==="PASS"?"":"bad"}">${a.verdict==="PASS"?"PASS":"退回"} ${a.total}</span>`; }
+  const model=ns.last&&ns.last.model?modelName(ns.last.model):"";
+  return `<div class="node ${tool?"tool":""} ${ns.st}" data-open="${n}" style="--c:${cvar(role)}" title="${esc(model)}">
+    ${badge}<div class="nm">${esc(nodeName(n))}</div><div class="sub">${sub}</div></div>`;
+}
+
+function gantt(){
+  const list=recs(); if(!list.length) return `<section class="panel gantt"><div class="ph"><h2>时间线</h2></div><div class="idle" style="margin:16px">还没有节点开始</div></section>`;
+  const [t0,t1]=runSpan(), span=Math.max(60e3,t1-t0), min=span/60e3;
+  const step=[1,2,5,10,15,20,30,60,120].find(s=>min/s<=8)||240;
+  let ticks=""; for(let m=0;m<=min;m+=step) ticks+=`<span style="left:${m/min*100}%">${m}′</span>`;
+  const rows=[...list].sort((a,b)=>ms(a.started_at)-ms(b.started_at)).map(r=>{
+    const role=r.role||roleOf(r.node), s=ms(r.started_at), e=r.running?Date.now():(ms(r.ended_at)||s);
+    const left=(s-t0)/span*100, width=Math.max(0.25,(e-s)/span*100);
+    const cls=r.kind==="approval"?"mark":r.running?"run":r.exit_code?"fail":"";
+    const lbl=r.kind==="approval"?"":(r.running?`<label data-since="${esc(r.started_at)}"></label>`:`<label>${dur(r.duration_seconds)}</label>`);
+    return `<div class="grow" data-open="${esc(r.node)}" style="--c:${cvar(role)}">
+      <div class="lb">${esc(nodeName(r.node))}<em>R${r.round}${r.attempt>1?"·"+r.attempt:""}</em></div>
+      <div class="track" style="--tick:${step/min*100}%"><div class="bar ${cls}" data-bar="${r.running?esc(r.started_at):""}" style="left:${left}%;width:${cls==="mark"?0:width}%">${left+width<82?lbl:""}</div></div></div>`;
+  }).join("");
+  return `<section class="panel gantt"><div class="ph"><h2>时间线 · 谁在什么时候干活</h2><span class="sp"></span><span class="tag">${esc(hm(new Date(t0).toISOString()))} 开始</span></div>
+    <div style="margin-top:12px"><div class="axis">${ticks}</div>${rows}</div></section>`;
+}
+
+function terminal(){
+  const live=running().filter(r=>r.kind==="agent"||r.kind==="tool");
+  const pool=live.length?live:recs().filter(r=>r.kind==="agent").slice(-1);
+  if(!pool.length) return `<section class="panel term"><div class="ph"><h2>实时输出</h2></div><div class="screen"><span class="empty">还没有输出</span></div></section>`;
+  if(!ui.tab||!pool.some(r=>r.node===ui.tab)) ui.tab=(pool.find(r=>r.live&&r.live.length)||pool[0]).node;
+  const cur=pool.find(r=>r.node===ui.tab), role=cur.role||"tool";
+  const tabs=pool.map(r=>`<button class="${r.node===ui.tab?"on":""}" data-tab="${esc(r.node)}" style="--c:${cvar(r.role||"tool")}">${esc(nodeName(r.node))}</button>`).join("");
+  let body;
+  if(cur.live&&cur.live.length) body=cur.live.map(l=>`<span class="ln">${esc(l)}</span>`).join("");
+  else if(cur.running) body=`<span class="empty">${cur.provider==="codex"?"等待第一行输出…":cur.kind==="tool"?"本机脚本运行中，结束后结果出现在流程图里。":"这位成员（"+esc(modelName(cur.model))+"）完成后一次性交卷，过程中没有逐行输出。\n已工作 "}</span>${cur.provider!=="codex"&&cur.kind!=="tool"?`<span class="empty" data-since="${esc(cur.started_at)}"></span>`:""}`;
+  else body=`<span class="empty">最近一位：${esc(ROLE[role].name)} · ${esc(nodeName(cur.node))}，${dur(cur.duration_seconds)} 完成。\n产物见右侧抽屉（点流程图节点）。</span>`;
+  return `<section class="panel term" style="--c:${cvar(role)}"><div class="ph"><h2>实时输出</h2><span class="sp"></span><div class="tabs">${tabs}</div></div>
+    <div class="screen" id="screen">${body}</div></section>`;
+}
+
+function audit(){
+  const list=data.audits||[]; if(!list.length) return "";
+  const a=list.find(x=>x.round===ui.round)||list[list.length-1], pass=data.run.pass_score;
+  const R=62, C=2*Math.PI*R, ok=a.verdict==="PASS";
+  const ring=`<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--panel2)" stroke-width="12"/>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--line2)" stroke-width="12" stroke-dasharray="2 ${C}" stroke-dashoffset="${-C*pass/100}" transform="rotate(-90 75 75)"/>
+    <circle cx="75" cy="75" r="${R}" fill="none" stroke="${ok?"var(--ok)":"var(--bad)"}" stroke-width="12" stroke-linecap="butt" stroke-dasharray="${C*a.total/100} ${C}" transform="rotate(-90 75 75)"/>
+    <text x="75" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="34" font-weight="600" fill="var(--text)">${a.total}</text>
+    <text x="75" y="102" text-anchor="middle" font-size="11" fill="var(--muted)">/ 100 · 线 ${pass}</text></svg>`;
+  const scores=Object.entries(a.scores).map(([k,v])=>`<div class="sc"><div class="t"><span>${SCORE[k]||k}</span><b>${v}/20</b></div><div class="b"><i style="width:${v*5}%"></i></div></div>`).join("");
+  const gates=Object.entries(a.hard_gates).map(([k,v])=>`<span class="gate ${v?"ok":"no"}" title="${esc(a.gate_overrides[k]||"")}">${v?"✓":"✗"} ${GATE[k]||k}</span>`).join("");
+  const feel=a.feel_review.map((f,i)=>`<div class="item ${ui.feelOpen.has(i)?"open":""}" data-feel="${i}"><div class="h"><span class="mk ${f.passed?"ok":"no"}">${f.passed?"✓":"✗"}</span><b>${esc(f.rule)}</b></div>
+    <div class="d"><b>怎么验：</b>${esc(f.method)}\n<b>证据：</b>${esc(f.evidence)}</div></div>`).join("")||`<div class="idle">这一轮的审计还没有手感逐条验收</div>`;
+  const defects=a.defects.map(d=>`<div class="item ${ui.defOpen.has(d.id)?"open":""}" data-def="${esc(d.id)}" style="--c:${cvar(d.owner)}"><div class="h"><span class="sev ${d.severity}">${d.severity}</span><b>${esc(d.id)}</b><span class="owner">→ ${esc((ROLE[d.owner]||{}).name||d.owner)}</span></div><div class="ex">${esc(d.evidence.replace(/\s+/g," ").slice(0,90))}</div>
+    <div class="d"><b>证据：</b>${esc(d.evidence)}\n<b>怎么修：</b>${esc(d.fix_instruction)}</div></div>`).join("")||`<div class="idle">没有缺陷</div>`;
+  const fp=a.feel_review.filter(f=>f.passed).length;
+  return `<section class="panel audit" style="--c:var(--auditor)"><div class="ph"><h2>第 ${a.round} 轮审计 · 检查员打分</h2><span class="sp"></span>
+      ${a.overridden?`<span class="tag" style="color:var(--bad)">引擎改判 ${esc(a.model_verdict)} → ${esc(a.verdict)}</span>`:""}
+      ${a.markdown?`<a class="tag" href="${esc(a.markdown)}" target="_blank">审计报告 ↗</a>`:""}</div>
+    <div class="agrid">
+      <div class="ring">${ring}<div class="verdict" style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"放行":a.verdict==="ESCALATE_TO_LEAD"?"升级给负责人":"退回返工"}${a.route_to?" → "+esc(ROLE[a.route_to].name):""}</div></div>
+      <div class="scores">${scores}</div>
+      <div><div style="font-size:12px;color:var(--muted);font-weight:700">硬门槛（任一不过就退回）</div><div class="gates">${gates}</div><div class="sum">${esc(a.summary)}</div></div>
+    </div>
+    <div class="lists"><div class="list"><h4><span>手感逐条验收</span><span>${fp}/${a.feel_review.length}</span></h4>${feel}</div>
+      <div class="list"><h4><span>缺陷</span><span>${a.defects.length}</span></h4>${defects}</div></div></section>`;
+}
+
+function next(){
+  const run=data.run, id=run.run_id, p="python3 ai_team/run_team.py";
+  const cmds={awaiting_final_approval:[["通过并归档",`${p} approve ${id}`],["退回返工",`${p} reject ${id} --notes "你的意见"`],["撤回全部改动",`${p} rollback ${id} --yes`]],
+    awaiting_direction:[["给出方向",`${p} resume ${id} --direction "你的批示"`]],
+    archived:[["打分",`${p} rate ${id} 8`]], rejected:[["打分",`${p} rate ${id} 6`]], failed:[["从断点续跑",`${p} continue ${id}`],["撤回改动",`${p} rollback ${id} --yes`]]}[run.status]||[];
+  if(run.status==="running") cmds.push(["终端里看",`${p} watch`]);
+  const q=run.decision?`<div class="sum"><b>团队的问题：</b>${esc(run.decision.reason)}<br>${(run.decision.questions||[]).map(x=>"· "+esc(x)).join("<br>")}</div>`:"";
+  const links=[["交付报告",run.report],["交付简报",data.artifacts.final_brief],["实现规格",data.artifacts.approved_spec],["实现报告",data.artifacts.impl_report],["Godot 验证",data.artifacts.godot_validate],["改动清单",data.artifacts.changed_files]]
+    .filter(x=>x[1]).map(([n,h])=>`<a href="${esc(h)}" target="_blank">${n} ↗</a>`).join("");
+  const acts=(run.actions||[]).map(a=>`<span class="tag">${esc(md(a.at))} · ${esc(a.action)}${a.score?" "+a.score:""}</span>`).join(" ");
+  return `<section class="panel next"><div class="ph" style="padding:0"><h2>下一步 · 产物</h2></div>${q}
+    ${cmds.map(([n,c])=>`<div class="cmd"><span class="tag" style="min-width:94px;text-align:center">${n}</span><code>${esc(c)}</code><button data-copy="${esc(c)}">复制</button></div>`).join("")}
+    <div class="links">${links}</div>${acts?`<div class="meta">${acts}</div>`:""}</section>`;
+}
+
+/* ---------- drawer ---------- */
+function openDrawer(node,refresh){
+  ui.drawer=node;
+  const list=recs().filter(r=>r.node===node), role=roleOf(node), d=$("#drawer");
+  const spec=data.roles[role];
+  const attempts=list.map(r=>{
+    const files=[...r.outputs.map(o=>[o.name,o.href]),...(r.prompt?[["提示词",r.prompt]]:[]),...(r.log?[["日志",r.log]]:[])];
+    return `<div class="attempt"><h5><span>第 ${r.round} 轮${r.attempt>1?` · 第 ${r.attempt} 次`:""}</span><span>${r.running?`<span data-since="${esc(r.started_at)}"></span> 进行中`:r.exit_code===0?"✓ 完成":"✗ 退出码 "+r.exit_code}</span></h5>
+      <dl class="kv"><dt>开始</dt><dd>${hm(r.started_at)}</dd><dt>结束</dt><dd>${r.running?"—":hm(r.ended_at)}</dd><dt>用时</dt><dd>${r.running?"…":dur(r.duration_seconds)}</dd>
+      ${r.model?`<dt>模型</dt><dd>${esc(modelName(r.model,r.effort))}${r.service_tier?" · "+esc(r.service_tier):""}</dd>`:""}${r.tokens?`<dt>Token</dt><dd>${r.tokens.toLocaleString()}</dd>`:""}</dl>
+      ${r.inputs.length?`<div style="font-size:12px;color:var(--muted)">输入</div><div class="links">${r.inputs.map(o=>`<a href="${esc(o.href)}" target="_blank">${esc(o.name)}</a>`).join("")}</div>`:""}
+      ${files.length?`<div style="font-size:12px;color:var(--muted);margin-top:10px">产物与日志</div><div class="links">${files.map(([n,h])=>`<a href="${esc(h)}" target="_blank">${esc(n)} ↗</a>`).join("")}</div>`:""}
+      ${r.error?`<div class="err">${esc(r.error)}</div>`:""}</div>`;
+  }).reverse().join("")||`<div class="idle">这个节点在本次运行里还没有执行</div>`;
+  d.style.setProperty("--c",cvar(role));
+  d.innerHTML=`<div class="dh">${avatar(role)}<div><b>${esc(nodeName(node))}</b><span>${esc(ROLE[role].name)}${spec?" · "+esc(modelName(spec.model,spec.effort)):""}</span></div><button class="x" id="close">关闭</button></div><div class="db">${attempts}</div>`;
+  d.classList.add("on"); $("#scrim").classList.add("on"); d.setAttribute("aria-hidden","false");
+  $("#close").onclick=closeDrawer;
+  if(!refresh) tick();
+}
+function closeDrawer(){ ui.drawer=null; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); }
+
+/* ---------- interactions & ticking ---------- */
+function bind(){
+  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>openDrawer(el.dataset.open));
+  document.querySelectorAll("[data-round]").forEach(el=>el.onclick=()=>{ui.round=+el.dataset.round;render();});
+  document.querySelectorAll("[data-tab]").forEach(el=>el.onclick=()=>{ui.tab=el.dataset.tab;render();});
+  document.querySelectorAll("[data-feel]").forEach(el=>el.onclick=()=>{const i=+el.dataset.feel;ui.feelOpen.has(i)?ui.feelOpen.delete(i):ui.feelOpen.add(i);el.classList.toggle("open");});
+  document.querySelectorAll("[data-def]").forEach(el=>el.onclick=()=>{const i=el.dataset.def;ui.defOpen.has(i)?ui.defOpen.delete(i):ui.defOpen.add(i);el.classList.toggle("open");});
+  document.querySelectorAll("[data-copy]").forEach(el=>el.onclick=()=>copy(el.dataset.copy,el));
+  const t=$("#task"); if(t) t.onclick=()=>{ui.taskOpen=!ui.taskOpen;t.classList.toggle("open");};
+  const s=$("#screen"); if(s) s.scrollTop=s.scrollHeight;
+}
+function copy(text,btn){
+  const done=()=>{btn.textContent="已复制";setTimeout(()=>btn.textContent="复制",1400);};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(done,fallback); else fallback();
+  function fallback(){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");done();}catch(e){} ta.remove(); }
+}
+function tick(){
+  if(!data) return;
+  const nowMs=Date.now();
+  document.querySelectorAll("[data-since]").forEach(el=>{
+    const sec=(nowMs-ms(el.dataset.since))/1000+(+el.dataset.acc||0);
+    el.textContent=el.classList.contains("clock")?clock(sec):dur(sec);
+  });
+  const [t0,t1]=runSpan(); const sp=document.querySelector("[data-span]"); if(sp) sp.textContent=clock((t1-t0)/1000);
+  const st=$("#stale");
+  if(st){
+    const age=(nowMs-ms(data.generated_at))/1000;
+    if(ui.missing){ st.style.display="block"; st.className="warnbar bad"; st.textContent="读不到数据文件了，页面显示的是最后一次读到的状态。"; }
+    else if(data.run.status==="running"&&age>30){ st.style.display="block"; st.className="warnbar"; st.textContent=`引擎已经 ${dur(age)} 没有心跳了：运行进程可能已退出或被中断。终端里执行 python3 ai_team/run_team.py show ${data.run.run_id} 查看。`; }
+    else st.style.display="none";
+  }
+}
+
+$("#picker").onchange=e=>{ target=e.target.value; sig=""; data=null; ui.round=null; ui.tab=null; closeDrawer();
+  const u=new URL(location.href); target==="live"?u.searchParams.delete("run"):u.searchParams.set("run",target); history.replaceState(null,"",u); poll(); };
+$("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDrawer(); });
+function applyTheme(t){ try{localStorage.setItem("liyuan-theme",t);}catch(e){} if(t==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t);
+  document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); }
+document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));
+let saved="auto"; try{saved=localStorage.getItem("liyuan-theme")||"auto";}catch(e){} applyTheme(saved);
+
+poll(); setInterval(poll,3000); setInterval(tick,1000);
+</script>
+</body>
+</html>
